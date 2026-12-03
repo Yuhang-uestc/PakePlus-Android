@@ -1,0 +1,3027 @@
+{
+  "version": 2,
+  "note": "词库种子：仅在首次安装 / 恢复内置词库时使用；日常以本机存储（localStorage + 私有目录 JSON）为准。",
+  "units": [
+    {
+      "id": "today_1123",
+      "name": "11.23 · Unit1 Lesson1",
+      "groups": [
+        {
+          "id": "today_g1",
+          "name": "第一组：梦想·行动",
+          "words": [
+            {
+              "id": 1,
+              "word": "ambition",
+              "cefr": "B2",
+              "meaning": "n. 野心，雄心，抱负\n派生词：ambitious adj. 有抱负的，有雄心的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 2,
+              "word": "aggressive",
+              "cefr": "B2",
+              "meaning": "adj. 好斗的，侵略性的；有进取心的\n词根：ag-表强调 + gress（走）；相关词：progress 进步，aggression 侵略",
+              "freq": 12,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 3,
+              "word": "congress",
+              "cefr": "B2",
+              "meaning": "n. 国会，议会；代表大会\n词根：con-一起；派生词：congressional adj. 国会的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 4,
+              "word": "parliament",
+              "cefr": "B2",
+              "meaning": "n. 国会，议会\n派生词：parliamentary adj. 议会的，国会的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 5,
+              "word": "ambassador",
+              "cefr": "B2",
+              "meaning": "n. 大使，使节\n词根：amb-两边 + ador人；相关词：embassy 大使馆",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 6,
+              "word": "conquer",
+              "cefr": "B2",
+              "meaning": "v. 战胜，征服；攻克，攻取\n派生词：conquest 征服，conqueror 征服者\n例句：The only way to conquer a fear is to face it.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "today_g2",
+          "name": "第二组：优秀·极好",
+          "words": [
+            {
+              "id": 7,
+              "word": "eminent",
+              "cefr": "B2",
+              "meaning": "adj. 杰出的，有名的；明显的\n词根：e-向外；派生词：eminence 卓越",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 8,
+              "word": "prominent",
+              "cefr": "B2",
+              "meaning": "adj. 卓越的，突出的\n词根：pro-提前；派生词：prominence 突出，卓越",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 9,
+              "word": "outstanding",
+              "cefr": "B2",
+              "meaning": "adj. 杰出的，突出的，重要的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 10,
+              "word": "remark",
+              "cefr": "B2",
+              "meaning": "n. 评论，意见；v. 说起，谈到\n词根：re-往回；派生词：remarkable 非凡的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 11,
+              "word": "comment",
+              "cefr": "B1",
+              "meaning": "n.&v. 评论，评价\n词根：com-共同；派生词：commentary 解说，commentator 评论员",
+              "freq": 28,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 12,
+              "word": "brilliant",
+              "cefr": "B2",
+              "meaning": "adj. 明亮的；聪颖的，技艺高超的\n派生词：brilliance 光彩，才华",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 13,
+              "word": "fabulous",
+              "cefr": "B2",
+              "meaning": "adj. 极好的，绝妙的；巨大的\n搭配：fabulous wealth/riches/beauty 巨额财富/绝美",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 14,
+              "word": "terrific",
+              "cefr": "B2",
+              "meaning": "adj. 极好的，了不起的；巨大的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 15,
+              "word": "grand",
+              "cefr": "B1",
+              "meaning": "adj. 壮丽的，宏大的，极好的",
+              "freq": 19,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 16,
+              "word": "magnificent",
+              "cefr": "B2",
+              "meaning": "adj. 壮丽的，宏伟的，华丽的\n同根：magnitude 重要性，magnify 放大\n例句：The microscope can magnify the object 100 times in diameter.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 17,
+              "word": "exception",
+              "cefr": "B2",
+              "meaning": "n. 例外\n派生词：exceptional 杰出的，罕见的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 18,
+              "word": "exemplary",
+              "cefr": "B2",
+              "meaning": "adj. 模范的，可作榜样的\n派生词：exemplify 例证，是…典型",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 19,
+              "word": "instance",
+              "cefr": "B2",
+              "meaning": "n. 例子，事例；v. 以…为例\n固定搭配：for instance 例如",
+              "freq": 35,
+              "writing": "For instance, switching off work emails after nine o'clock stops the office from invading our private life.",
+              "translation": ""
+            },
+            {
+              "id": 20,
+              "word": "tremendous",
+              "cefr": "B2",
+              "meaning": "adj. 巨大的，极大的；极好的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "today_g3",
+          "name": "第三组：普通·层级",
+          "words": [
+            {
+              "id": 21,
+              "word": "coordinate",
+              "cefr": "B2",
+              "meaning": "v. 协调；n. 坐标；adj. 同等的\n词根：co-一起；派生词：coordination 协调，coordinator 协调人",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 22,
+              "word": "subordinate",
+              "cefr": "B2",
+              "meaning": "n. 下级；adj. 次要的；v. 使从属\n词根：sub-在下面；派生词：subordination 从属",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 23,
+              "word": "commonplace",
+              "cefr": "B2",
+              "meaning": "n. 平常事；adj. 平凡的，不足为奇的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "today_g4",
+          "name": "第四组：写译练习补充难词",
+          "words": [
+            {
+              "id": 24,
+              "word": "field",
+              "cefr": "B2",
+              "meaning": "n. 领域；田野；场地",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 25,
+              "word": "self-doubt",
+              "cefr": "B2",
+              "meaning": "n. 自我怀疑，不自信",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 26,
+              "word": "setback",
+              "cefr": "B2",
+              "meaning": "n. 挫折，阻碍，挫败",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 27,
+              "word": "growth",
+              "cefr": "B2",
+              "meaning": "n. 成长，增长，不可数名词",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 28,
+              "word": "achiever",
+              "cefr": "B2",
+              "meaning": "n. 成功者，有成就的人",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 29,
+              "word": "routine",
+              "cefr": "B2",
+              "meaning": "n. 常规，日常事务；adj. 日常的，例行的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 30,
+              "word": "drive",
+              "cefr": "B2",
+              "meaning": "n. 驱动力，干劲；v. 驾驶，驱动",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "today_1124",
+      "name": "11.24 · Unit1 Lesson2",
+      "groups": [
+        {
+          "id": "1124_g1",
+          "name": "第一组：sur前缀·基础词",
+          "words": [
+            {
+              "id": 31,
+              "word": "surface",
+              "cefr": "B2",
+              "meaning": "n. 表面；外表；桌面\nv. 暴露，公开；重新出现；浮出水面\n词根：sur- / suc- 表上面；其余以su开头的都表示往下",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 32,
+              "word": "surf",
+              "cefr": "B2",
+              "meaning": "v.冲浪；上网浏览信息\nn.激浪",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 33,
+              "word": "surfing",
+              "cefr": "B2",
+              "meaning": "n.冲浪运动；（互联网上）冲浪\n搭配：surf the internet 上网冲浪",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 34,
+              "word": "surplus",
+              "cefr": "B2",
+              "meaning": "n.剩余，过剩\nadj.剩余的，过剩的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 35,
+              "word": "surpass",
+              "cefr": "B2",
+              "meaning": "v.超过；胜过；优于\n搭配：surpass expectations 超出预期",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 36,
+              "word": "transcend",
+              "cefr": "B2",
+              "meaning": "v.超出，超越\n词根：trans 表示“从...到...”；ce 走",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "1124_g2",
+          "name": "第二组：ced/ceed走·动作词",
+          "words": [
+            {
+              "id": 37,
+              "word": "precede",
+              "cefr": "B2",
+              "meaning": "v.在...之前发生（或出现）；走在...前面\n词根：pre- 在前面；pro- 往前",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 38,
+              "word": "preceding",
+              "cefr": "B2",
+              "meaning": "adj.（时间或地点上）在先的，在前的，前面的\n派生词：precedent n.前例，先例；惯例；unprecedented adj.前所未有的，空前的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 39,
+              "word": "predecessor",
+              "cefr": "B2",
+              "meaning": "n.前任，前辈；前身，原先的东西，被替代的事物",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 40,
+              "word": "concede",
+              "cefr": "B2",
+              "meaning": "v.承认；让步；同意",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 41,
+              "word": "concession",
+              "cefr": "B2",
+              "meaning": "n.让步；妥协",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 42,
+              "word": "succeed",
+              "cefr": "B2",
+              "meaning": "v.成功，有成就；达到目的，实现目标",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 43,
+              "word": "successor",
+              "cefr": "B2",
+              "meaning": "n.继承者，继任者；接替的事物",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 44,
+              "word": "succession",
+              "cefr": "B2",
+              "meaning": "n.继位，接替；连续不断\n词根：-ion 名词后缀\n派生词：successive adj.连续的，接连的，相继的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 45,
+              "word": "exceed",
+              "cefr": "B2",
+              "meaning": "v.超过（数量）；超越（法律、命令等）的限制",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 46,
+              "word": "exceedingly",
+              "cefr": "B2",
+              "meaning": "adv.极其，非常，特别",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 47,
+              "word": "excess",
+              "cefr": "B2",
+              "meaning": "n.过多；超过；过分\nadj.过多的，多余的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 48,
+              "word": "excessive",
+              "cefr": "B2",
+              "meaning": "adj.过多的；过度的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 49,
+              "word": "recede",
+              "cefr": "B2",
+              "meaning": "v.逐渐远去；逐渐模糊；消退\n派生词：recession n.（经济）衰退，萧条",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 50,
+              "word": "proceed",
+              "cefr": "B2",
+              "meaning": "v.前进，进步；继续做（或从事、进行）\n派生词：proceedings n.诉讼；事件",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 51,
+              "word": "procession",
+              "cefr": "B2",
+              "meaning": "n.队列；列队行进；一排",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 52,
+              "word": "procedure",
+              "cefr": "B2",
+              "meaning": "n.（正常）程序，手续，步骤；治疗；手术",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "1124_g3",
+          "name": "第三组：升降·进出·相关词",
+          "words": [
+            {
+              "id": 53,
+              "word": "ancestor",
+              "cefr": "B2",
+              "meaning": "n.祖宗，祖先；（动物的）原种；（机器的）原型\n派生词：ancestry n.（统称）祖宗，祖先；列祖列宗",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 54,
+              "word": "access",
+              "cefr": "B2",
+              "meaning": "n.接近，靠近；进入权，使用权；入口，通道；探视权\nv.到达，进入；使用\n词根：ac- 一再地，重复",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 55,
+              "word": "accessible",
+              "cefr": "B2",
+              "meaning": "adj.平易近人的，易接近的；易进入的；易懂的\n词根：-ible 形容词后缀",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 56,
+              "word": "accessory",
+              "cefr": "B2",
+              "meaning": "n.附件，附属品；同谋，帮凶，从犯",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 57,
+              "word": "ascend",
+              "cefr": "B2",
+              "meaning": "v.上升；登上；晋升\n词根：as- 一再地\n派生词：ascendance n.优势，权势；支配地位",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 58,
+              "word": "soar",
+              "cefr": "B2",
+              "meaning": "v.急升，猛增；高飞",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 59,
+              "word": "surge",
+              "cefr": "B2",
+              "meaning": "n.（数量的）急剧上升，激增\nv.急剧上升，飞涨，激增",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 60,
+              "word": "stable",
+              "cefr": "B2",
+              "meaning": "adj.稳定的，稳固的；沉稳的\nn.马厩\n派生词：stabilize v.（使）稳定，稳固；stability n.稳定（性）；稳固（性）",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 61,
+              "word": "descend",
+              "cefr": "B2",
+              "meaning": "v.下降，下去；降临，来临\n词根：de- 往下",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 62,
+              "word": "descent",
+              "cefr": "B2",
+              "meaning": "n.下降，降落；斜坡；沦落，堕落；出身，血统",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 63,
+              "word": "descendant",
+              "cefr": "B2",
+              "meaning": "n. 后裔，后代；派生物（可数）",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 64,
+              "word": "offspring",
+              "cefr": "B2",
+              "meaning": "n.（集体名词）（人物）子女；后代；（动物的）幼崽（不可数）\n词根：off 出来，分离",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "1124_g4",
+          "name": "第四组：遗传·继承·相关词",
+          "words": [
+            {
+              "id": 65,
+              "word": "inherit",
+              "cefr": "B2",
+              "meaning": "v.继承（遗产）；经遗传获得（品质、身体特征等）；接替（责任等），继任\n派生词：inheritance n.继承物（如金钱、财产等）；遗产；继承",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 66,
+              "word": "inherent",
+              "cefr": "B2",
+              "meaning": "adj.内在的，固有的，继承的\n例句：Violence is inherent in our society. 我们的社会中暴力是固有的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 67,
+              "word": "coherent",
+              "cefr": "B2",
+              "meaning": "adj.连贯的，一致的，凝聚性的；有条理的\n派生词：coherence n.连贯性；条理性",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 68,
+              "word": "cohesion",
+              "cefr": "B2",
+              "meaning": "n.凝聚性；黏合；结合",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 69,
+              "word": "cohesive",
+              "cefr": "B2",
+              "meaning": "adj.有凝聚力的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 70,
+              "word": "heir",
+              "cefr": "B2",
+              "meaning": "n.继承人；后嗣\n派生词：heiress n.女继承人；嗣女",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 71,
+              "word": "heiress",
+              "cefr": "B2",
+              "meaning": "n.女继承人；嗣女",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 72,
+              "word": "heritage",
+              "cefr": "B2",
+              "meaning": "n.遗产；传统",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 73,
+              "word": "legacy",
+              "cefr": "B2",
+              "meaning": "n.遗产，遗赠的；遗留问题，后遗症",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 74,
+              "word": "gene",
+              "cefr": "B2",
+              "meaning": "n.基因",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 75,
+              "word": "genre",
+              "cefr": "B2",
+              "meaning": "n.体裁；类型\n例句：Jazz is an incredible rich genre. 爵士乐是一种非常丰富的流派",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 76,
+              "word": "generate",
+              "cefr": "B2",
+              "meaning": "v.产生，创造；引起\n派生词：generator n.发电机；发生器",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 77,
+              "word": "homogeneous",
+              "cefr": "B2",
+              "meaning": "adj.由相同（或同类型）事物（或人）组成的；同种类的\n例句：Old people are not a homogeneous group, as some people seem to think. 老年人并不是一个同质化群体，尽管有些人似乎是这么认为的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 78,
+              "word": "degenerate",
+              "cefr": "B2",
+              "meaning": "v.使退化；恶化\n词根：de- 往下/分开\n派生词：degeneration n.退化；衰退；堕落",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 79,
+              "word": "deteriorate",
+              "cefr": "B2",
+              "meaning": "v.恶化；退化\n派生词：deterioration n.恶化",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "today_1130",
+      "name": "11.30 · Unit1 Lesson3",
+      "groups": [
+        {
+          "id": "1130_g1",
+          "name": "第一组：吓唬·警示·奖赏相关词",
+          "words": [
+            {
+              "id": 80,
+              "word": "terror",
+              "cefr": "B2",
+              "meaning": "n.惊恐；恐怖活动；恐怖主义\n派生词：terrorism n.恐怖主义；terrorist n.恐怖分子",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 81,
+              "word": "terrify",
+              "cefr": "B2",
+              "meaning": "v.使恐惧，使害怕\n词根：terri- 惊恐，恐怖\n派生词：terrible adj.可怕的；terribly adv.非常，很",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 82,
+              "word": "frighten",
+              "cefr": "B1",
+              "meaning": "v.使惊吓；使惊恐\n派生词：fright n.惊吓；恐怖",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 83,
+              "word": "embody",
+              "cefr": "B2",
+              "meaning": "v.具体表现，体现，代表（思想或品质）；包括，收录\n前缀：em- 表示“使”\n派生词：embodiment n.典型，化身",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 84,
+              "word": "embed",
+              "cefr": "B2",
+              "meaning": "v.把...牢牢地嵌入（或插入、埋入）",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 85,
+              "word": "scare",
+              "cefr": "B1",
+              "meaning": "n.恐慌，惊吓 v.害怕，使惊恐\n派生词：scary adj.恐怖的，吓人的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 86,
+              "word": "panic",
+              "cefr": "B2",
+              "meaning": "n.惊慌，恐慌；惶恐不安 v.（使）恐慌",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 87,
+              "word": "deter",
+              "cefr": "B2",
+              "meaning": "v.制止；阻止；威慑；使不敢\n派生词：deterrent n.威慑物 adj.威慑的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 88,
+              "word": "alert",
+              "cefr": "B2",
+              "meaning": "n.警报；警戒，警惕 adj.警觉的 v.向...报警；提醒",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 89,
+              "word": "caution",
+              "cefr": "B2",
+              "meaning": "n.小心，谨慎 v.警告，劝...小心\n派生词：cautious adj.谨慎的，小心的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 90,
+              "word": "precaution",
+              "cefr": "B2",
+              "meaning": "n.预防措施，防备\n派生词：precautionary adj.预先警戒的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 91,
+              "word": "rise",
+              "cefr": "B1",
+              "meaning": "n.上涨，增高 v.上升，增长；起身；起义；反抗",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 92,
+              "word": "arise",
+              "cefr": "B2",
+              "meaning": "v. 发生，产生；出现",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 93,
+              "word": "arouse",
+              "cefr": "B2",
+              "meaning": "v.唤醒；唤起，引起，激起\n派生词：arousal n.激起，觉醒",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 94,
+              "word": "raise",
+              "cefr": "B1",
+              "meaning": "v.提起，举起，竖起；增加，提高",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 95,
+              "word": "uprising",
+              "cefr": "B2",
+              "meaning": "n.起义，暴动",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 96,
+              "word": "praise",
+              "cefr": "B1",
+              "meaning": "n.称赞，赞美 v.表扬，赞扬",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 97,
+              "word": "compliment",
+              "cefr": "B2",
+              "meaning": "n.&v.赞扬，称赞\n派生词：complimentary adj.赞美的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 98,
+              "word": "appraise",
+              "cefr": "B2",
+              "meaning": "v.估量；估价；作出评价\n派生词：appraisal n.评价；估价；鉴定",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 99,
+              "word": "prize",
+              "cefr": "B1",
+              "meaning": "n.奖品，奖赏 v.珍视，高度重视",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 100,
+              "word": "comprise",
+              "cefr": "B2",
+              "meaning": "v.包括，包含，由...组成\n例句：The main labor force is comprised of students working part-time.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 101,
+              "word": "award",
+              "cefr": "B1",
+              "meaning": "n.奖品，奖金 v.授予，奖励",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 102,
+              "word": "reward",
+              "cefr": "B2",
+              "meaning": "n.回报，报酬 v.奖赏，给以报酬\n前缀：re- 回去\n例句：Rewards can improve performance at work and school.\n派生词：rewarding adj.值得的，有意义的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 103,
+              "word": "ward",
+              "cefr": "B2",
+              "meaning": "n.病房，病区 v.防止，避免（危险、疾病、攻击等）",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 104,
+              "word": "trophy",
+              "cefr": "B2",
+              "meaning": "n.奖牌，奖杯；战利品",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 105,
+              "word": "catastrophe",
+              "cefr": "B2",
+              "meaning": "n.灾难，灾祸；困难\n派生词：catastrophic adj.灾难性的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 106,
+              "word": "psychological",
+              "cefr": "B2",
+              "meaning": "adj.心理的; 精神的；心理学的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 107,
+              "word": "applaud",
+              "cefr": "B2",
+              "meaning": "v.称赞，赞赏；鼓掌，拍手喝彩\n派生词：applause n.掌声，喝彩",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 108,
+              "word": "celebrate",
+              "cefr": "B1",
+              "meaning": "v.庆祝，庆贺；赞美，颂扬\n派生词：celebration n.庆典，庆祝活动",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 109,
+              "word": "celebrity",
+              "cefr": "B2",
+              "meaning": "n.名人，名流",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 110,
+              "word": "ceremony",
+              "cefr": "B2",
+              "meaning": "n.仪式，庆典\n派生词：ceremonial adj.礼仪的；礼节的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 111,
+              "word": "ritual",
+              "cefr": "B2",
+              "meaning": "n.仪式，例行公事\n例句：She objects to the ritual of organized religion.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 112,
+              "word": "uphold",
+              "cefr": "B2",
+              "meaning": "v.支持，维持（法规、制度或原则）；维持（原判）\n例句：The Olympic Games upholds the amateur ideal that what matters is not winning but participating.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 113,
+              "word": "hoist",
+              "cefr": "B2",
+              "meaning": "n.起重机；升起 v.升起，提起，吊起",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 114,
+              "word": "elevate",
+              "cefr": "B2",
+              "meaning": "v.举起，抬起；提拔，晋升，提升\n派生词：elevator n.电梯；elevation n.升高，提拔",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 115,
+              "word": "eligible",
+              "cefr": "B2",
+              "meaning": "adj.有资格的，合格的；合适的\n例句：They are not eligible for a student loan.\n派生词：eligibility n.合格",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 116,
+              "word": "element",
+              "cefr": "B2",
+              "meaning": "n.元素；因素，要素\n派生词：elementary adj.基本的，初级的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 117,
+              "word": "factor",
+              "cefr": "B2",
+              "meaning": "n.因素；要素 v.把...分解为因子",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 118,
+              "word": "ingredient",
+              "cefr": "B2",
+              "meaning": "n.成分，原料；因素，要素",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 119,
+              "word": "ally",
+              "cefr": "B2",
+              "meaning": "n.盟友，伙伴；同盟国 v.与...结盟\n例句：The increase in violent crimes is allied to the rise in unemployment.\n派生词：alliance n.联盟；结盟团体",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 120,
+              "word": "coalition",
+              "cefr": "B2",
+              "meaning": "n.联合政府；联合体，联盟；联合 = alliance\n例句：It will be able to put together a governing coalition.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        },
+        {
+          "id": "1130_g2",
+          "name": "第二组：阻碍·裸露·相关词",
+          "words": [
+            {
+              "id": 121,
+              "word": "log",
+              "cefr": "B2",
+              "meaning": "n.原木；航海日志；日记 v.记录，行驶；伐木",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 122,
+              "word": "block",
+              "cefr": "B1",
+              "meaning": "v.阻塞；阻止；限制 n.块；街区；障碍物",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 123,
+              "word": "barrier",
+              "cefr": "B2",
+              "meaning": "n.障碍物，屏障；关卡；隔阂",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 124,
+              "word": "timber",
+              "cefr": "B2",
+              "meaning": "n.林木；木料，木材",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 125,
+              "word": "embarrass",
+              "cefr": "B2",
+              "meaning": "v.使尴尬，使难堪\n派生词：embarrassment n.尴尬",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 126,
+              "word": "awkward",
+              "cefr": "B2",
+              "meaning": "adj.令人尴尬的；难处理的；笨拙的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 127,
+              "word": "barren",
+              "cefr": "B2",
+              "meaning": "adj.不育的；贫瘠的；不结果实的；无效果的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 128,
+              "word": "bargain",
+              "cefr": "B2",
+              "meaning": "n.便宜货；协议，交易 v.讨价还价；谈判\n例句：The bargain is very pure.",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 129,
+              "word": "bare",
+              "cefr": "B2",
+              "meaning": "adj.裸露的；光秃秃的；空的 v.使赤裸；使露出\n派生词：barely adv.仅仅；刚刚；勉强",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 130,
+              "word": "bald",
+              "cefr": "B2",
+              "meaning": "adj.秃头的；光秃秃的；直截了当的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 131,
+              "word": "bold",
+              "cefr": "B2",
+              "meaning": "adj.勇敢的，大胆的；鲁莽的",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            },
+            {
+              "id": 132,
+              "word": "cricket",
+              "cefr": "B2",
+              "meaning": "n.板球；蟋蟀，蛐蛐",
+              "freq": 0,
+              "writing": "",
+              "translation": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unit1201": {
+    "id": "today_1201",
+    "name": "12.1 · Unit1 Lesson4",
+    "practice": {
+      "questions": [
+        "近年来，很多新的问题在城市发展过程中出现了。",
+        "专家敦促公众在紧急情况下保持冷静，不要草率做决定。",
+        "我们应当避免在公共场合大声喧哗，学会克制自己的行为。",
+        "从长远来看，规范市场行为有助于消除贫困。",
+        "在可预见的未来，线上教育会成为一种非常普遍的学习方式。"
+      ],
+      "answers": [
+        "In recent years, many new problems have emerged during the development of cities.",
+        "Experts urge the public to stay calm in emergencies and avoid making hasty decisions.",
+        "We should refrain from talking loudly in public and learn to regulate our behavior.",
+        "In the long run, regulating market behavior helps to eradicate poverty.",
+        "Online education will become a common way of learning in the foreseeable future."
+      ]
+    },
+    "groups": [
+      {
+        "id": "1201_g1",
+        "name": "Lesson4 核心单词",
+        "words": [
+          {
+            "id": 133,
+            "word": "emerge",
+            "cefr": "B2",
+            "meaning": "v.出现，浮现；暴露；（从困境中）幸存下来\n派生词：emergence n.出现",
+            "freq": 0,
+            "writing": "New problems emerged as the city developed. 随着城市发展，新问题出现了。",
+            "translation": ""
+          },
+          {
+            "id": 135,
+            "word": "emergency",
+            "cefr": "B1",
+            "meaning": "n.突发事件；紧急情况 adj.紧急的，应急的",
+            "freq": 0,
+            "writing": "Stay calm first when you meet an emergency. 遇到紧急情况先保持冷静。",
+            "translation": ""
+          },
+          {
+            "id": 136,
+            "word": "urgent",
+            "cefr": "B1",
+            "meaning": "adj.紧急的，急迫的；急切的",
+            "freq": 0,
+            "writing": "It is urgent to solve the pollution problem. 解决污染问题是当务之急。",
+            "translation": ""
+          },
+          {
+            "id": 137,
+            "word": "urge",
+            "cefr": "B2",
+            "meaning": "v.催促；敦促 n.强烈欲望",
+            "freq": 0,
+            "writing": "Experts urge people to exercise regularly. 专家敦促人们规律锻炼。",
+            "translation": ""
+          },
+          {
+            "id": 138,
+            "word": "haste",
+            "cefr": "B2",
+            "meaning": "n.匆忙，急忙",
+            "freq": 0,
+            "writing": "Haste makes waste, so do not rush. 欲速则不达，不用着急。",
+            "translation": ""
+          },
+          {
+            "id": 139,
+            "word": "hasten",
+            "cefr": "B2",
+            "meaning": "v.促进；使加快；急忙进行",
+            "freq": 0,
+            "writing": "Good preparation hastens our progress. 充分准备加快我们的进度。",
+            "translation": ""
+          },
+          {
+            "id": 140,
+            "word": "hasty",
+            "cefr": "B2",
+            "meaning": "adj.匆忙的；草率的",
+            "freq": 0,
+            "writing": "Never make hasty decisions in anger. 生气时不要做草率决定。",
+            "translation": ""
+          },
+          {
+            "id": 141,
+            "word": "submerge",
+            "cefr": "B2",
+            "meaning": "v.淹没，浸没；掩盖（思想、感情等）",
+            "freq": 0,
+            "writing": "The village was submerged by flood water. 村庄被洪水淹没了。",
+            "translation": ""
+          },
+          {
+            "id": 142,
+            "word": "submarine",
+            "cefr": "B2",
+            "meaning": "n.潜水艇 adj.海底的，海平面下的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 143,
+            "word": "marine",
+            "cefr": "B2",
+            "meaning": "adj.海洋的；海产的；海事的",
+            "freq": 0,
+            "writing": "Marine protection is very important. 海洋保护非常重要。",
+            "translation": ""
+          },
+          {
+            "id": 144,
+            "word": "swamp",
+            "cefr": "B2",
+            "meaning": "v.使陷入；淹没 n.沼泽地",
+            "freq": 0,
+            "writing": "We are swamped with daily tasks. 我们被日常任务压得喘不过气。",
+            "translation": ""
+          },
+          {
+            "id": 145,
+            "word": "overwhelm",
+            "cefr": "B2",
+            "meaning": "v.压倒，击败；使不知所措；使应接不暇",
+            "freq": 0,
+            "writing": "Do not let pressure overwhelm you. 不要让压力压垮你。",
+            "translation": ""
+          },
+          {
+            "id": 146,
+            "word": "overwhelming",
+            "cefr": "B2",
+            "meaning": "adj.巨大的，压倒性的",
+            "freq": 0,
+            "writing": "The plan got overwhelming support. 方案得到了压倒性支持。",
+            "translation": ""
+          },
+          {
+            "id": 147,
+            "word": "overwhelmingly",
+            "cefr": "B2",
+            "meaning": "adv.巨大地；压倒性地",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 148,
+            "word": "reel",
+            "cefr": "B2",
+            "meaning": "n.卷轴 v.震惊，困惑；眩晕",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 149,
+            "word": "adore",
+            "cefr": "B2",
+            "meaning": "v.爱慕，崇拜",
+            "freq": 0,
+            "writing": "Young people adore this new art form. 年轻人喜爱这种新艺术形式。",
+            "translation": ""
+          },
+          {
+            "id": 150,
+            "word": "adorable",
+            "cefr": "B2",
+            "meaning": "adj.可爱的；讨人喜爱的",
+            "freq": 0,
+            "writing": "The little cat is really adorable. 这只小猫特别可爱。",
+            "translation": ""
+          },
+          {
+            "id": 151,
+            "word": "admire",
+            "cefr": "B1",
+            "meaning": "v.赞美，赞赏，钦佩",
+            "freq": 0,
+            "writing": "We admire people who never give up. 我们钦佩永不放弃的人。",
+            "translation": ""
+          },
+          {
+            "id": 152,
+            "word": "admirable",
+            "cefr": "B2",
+            "meaning": "adj.值得赞赏的，可钦佩的",
+            "freq": 0,
+            "writing": "Her courage is truly admirable. 她的勇气真的令人钦佩。",
+            "translation": ""
+          },
+          {
+            "id": 153,
+            "word": "eradicate",
+            "cefr": "B2",
+            "meaning": "v.根除，消灭，杜绝",
+            "freq": 0,
+            "writing": "We work to eradicate poverty. 我们致力于消除贫困。",
+            "translation": ""
+          },
+          {
+            "id": 154,
+            "word": "eradication",
+            "cefr": "B2",
+            "meaning": "n.根除，消灭，灭绝",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 155,
+            "word": "delicate",
+            "cefr": "B2",
+            "meaning": "adj.微妙的，易碎的，柔和的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 156,
+            "word": "refrain",
+            "cefr": "B2",
+            "meaning": "v.克制，抑制，忍住 n.重复的评价",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 157,
+            "word": "regulate",
+            "cefr": "B2",
+            "meaning": "v.调整，规范，管理",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 158,
+            "word": "deregulate",
+            "cefr": "B2",
+            "meaning": "v.解除控制，解除规范",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 159,
+            "word": "regulation",
+            "cefr": "B2",
+            "meaning": "n.规则，条例 adj.符合规定的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 160,
+            "word": "deregulation",
+            "cefr": "B2",
+            "meaning": "n.解除管制",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 161,
+            "word": "regulator",
+            "cefr": "B2",
+            "meaning": "n.监管者；调节器",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 162,
+            "word": "regulatory",
+            "cefr": "B2",
+            "meaning": "adj.监管的；管理的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 163,
+            "word": "regular",
+            "cefr": "B1",
+            "meaning": "adj.规则的，有规律的 n.常客",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 164,
+            "word": "regularity",
+            "cefr": "B2",
+            "meaning": "n.规律性，经常性",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 165,
+            "word": "irregular",
+            "cefr": "B2",
+            "meaning": "adj.不规则的，不正常的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 166,
+            "word": "relate",
+            "cefr": "B2",
+            "meaning": "v.讲述；有联系，有关联",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 167,
+            "word": "relative",
+            "cefr": "B2",
+            "meaning": "n.家人；亲戚 adj.相对的；相关的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 168,
+            "word": "relativity",
+            "cefr": "B2",
+            "meaning": "n.相对论；相对性",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 169,
+            "word": "correlate",
+            "cefr": "B2",
+            "meaning": "v.相互关联影响；相互依赖",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 170,
+            "word": "correlation",
+            "cefr": "B2",
+            "meaning": "n.相互关系，关联",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 171,
+            "word": "correlative",
+            "cefr": "B2",
+            "meaning": "adj.密切相关的，互相关联的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 172,
+            "word": "resort",
+            "cefr": "B2",
+            "meaning": "n.求助，诉诸；旅游胜地 v.求助于",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 173,
+            "word": "haunt",
+            "cefr": "B2",
+            "meaning": "n.常去的地方 v.萦绕；缠扰",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 174,
+            "word": "hound",
+            "cefr": "B2",
+            "meaning": "v.追踪；追逐；纠缠 n.猎犬",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 175,
+            "word": "forth",
+            "cefr": "B2",
+            "meaning": "adv.往外，向前",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 176,
+            "word": "forthcoming",
+            "cefr": "B2",
+            "meaning": "adj.即将发生的，即将出现的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 177,
+            "word": "forecast",
+            "cefr": "B1",
+            "meaning": "v./n.预测，预报",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 178,
+            "word": "cast",
+            "cefr": "B2",
+            "meaning": "v.投掷，投射；铸造 n.全体演员",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 179,
+            "word": "shed",
+            "cefr": "B2",
+            "meaning": "v.流出，流下；蜕皮 n.棚屋",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 180,
+            "word": "throw",
+            "cefr": "A2",
+            "meaning": "v.抛，投；投掷",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 181,
+            "word": "broadcast",
+            "cefr": "B1",
+            "meaning": "v.广播；散布，传播 n.广播节目",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 182,
+            "word": "foretell",
+            "cefr": "B2",
+            "meaning": "v.预言，预测",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 183,
+            "word": "foremost",
+            "cefr": "B2",
+            "meaning": "adj.最重要的；最先的 adv.首先",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 184,
+            "word": "beforehand",
+            "cefr": "B2",
+            "meaning": "adv.预先，事先",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 185,
+            "word": "foresee",
+            "cefr": "B2",
+            "meaning": "v.预见，预料",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 186,
+            "word": "foreseeable",
+            "cefr": "B2",
+            "meaning": "adj.可预料的，可预见的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 187,
+            "word": "foresight",
+            "cefr": "B2",
+            "meaning": "n.先见之明；深谋远虑",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 188,
+            "word": "sight",
+            "cefr": "B1",
+            "meaning": "n.风景；视力 v.看到，发现",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 189,
+            "word": "sightseeing",
+            "cefr": "B2",
+            "meaning": "n.观光，游览",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 190,
+            "word": "oversight",
+            "cefr": "B2",
+            "meaning": "n.监督；疏忽，失察",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 191,
+            "word": "insight",
+            "cefr": "B2",
+            "meaning": "n.洞察力；领悟，洞悉",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 192,
+            "word": "insightful",
+            "cefr": "B2",
+            "meaning": "adj.富有洞察力的；有深刻见解的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 193,
+            "word": "horizontal",
+            "cefr": "B2",
+            "meaning": "adj.水平的 n.水平线",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 194,
+            "word": "orient",
+            "cefr": "B2",
+            "meaning": "v.确认方向；适应 n.东方",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 195,
+            "word": "orientation",
+            "cefr": "B2",
+            "meaning": "n.方向；目标；态度",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 196,
+            "word": "oriental",
+            "cefr": "B2",
+            "meaning": "adj.东方的；东方人的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 197,
+            "word": "scene",
+            "cefr": "B1",
+            "meaning": "n.风景；情景；现场",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 198,
+            "word": "scenic",
+            "cefr": "B2",
+            "meaning": "adj.风景优美的",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 199,
+            "word": "scenario",
+            "cefr": "B2",
+            "meaning": "n.场景设想；可能发生的情况",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          },
+          {
+            "id": 200,
+            "word": "landscape",
+            "cefr": "B2",
+            "meaning": "n.风景，景色；景观",
+            "freq": 0,
+            "writing": "",
+            "translation": ""
+          }
+        ]
+      }
+    ]
+  },
+  "customWords": [
+    {
+      "id": 1000,
+      "word": "figure",
+      "cefr": "自定义",
+      "meaning": "n. 人物；数字；图形 v. 认为；计算",
+      "addDate": "2026-11-24",
+      "isCustom": true
+    },
+    {
+      "id": 1001,
+      "word": "explorer",
+      "cefr": "B2",
+      "meaning": "n. 探险家；勘探者；探索者（翻译错用tourist）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1002,
+      "word": "Asia",
+      "cefr": "B1",
+      "meaning": "n. 亚洲（拼写修正，原错写Asica）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1003,
+      "word": "Europe",
+      "cefr": "B1",
+      "meaning": "n. 欧洲（拼写修正，原错写Europan；形容词形式European）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1004,
+      "word": "horizon",
+      "cefr": "B2",
+      "meaning": "n. 地平线；眼界，视野（常用复数horizons，原拼写错误horizen）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1005,
+      "word": "historian",
+      "cefr": "B2",
+      "meaning": "n. 历史学家；史学工作者（原拼写错误historist）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1006,
+      "word": "dynasty",
+      "cefr": "B2",
+      "meaning": "n. 王朝，朝代（原拼写错误denisty，固定搭配Han Dynasty 汉朝）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1007,
+      "word": "opening",
+      "cefr": "B2",
+      "meaning": "n. 开端；开辟；开口 adj. 开始的（原误用动词explore作名词）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1008,
+      "word": "brave",
+      "cefr": "B1",
+      "meaning": "adj. 勇敢的 v. 勇敢面对；冒（风险）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1009,
+      "word": "overcome",
+      "cefr": "B2",
+      "meaning": "v. 克服；战胜；解决（抽象困难固定搭配，区别于conquer侧重武力征服）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1010,
+      "word": "numerous",
+      "cefr": "B2",
+      "meaning": "adj. 许多的；众多的（修饰可数名词，对应“重重困难”，区别于several几个）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1011,
+      "word": "difficulty",
+      "cefr": "B1",
+      "meaning": "n. 困难；难题；困境（固定搭配，区别于problem通用问题）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1012,
+      "word": "journey",
+      "cefr": "B1",
+      "meaning": "n. 长途旅行；行程；旅程 v. 旅行（固定搭配make a journey）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1013,
+      "word": "trade",
+      "cefr": "B1",
+      "meaning": "n. 贸易；买卖 v. 做生意；通商（固定搭配trade relations）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1014,
+      "word": "relation",
+      "cefr": "B2",
+      "meaning": "n. 关系；联系；（复数relations）正式往来；外交关系",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1015,
+      "word": "unique",
+      "cefr": "B2",
+      "meaning": "adj. 独特的；唯一的；特有的（区别于special通用特殊的）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1016,
+      "word": "greatly",
+      "cefr": "B1",
+      "meaning": "adv. 非常；大大地；极大地（程度副词，对应significantly）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1017,
+      "word": "point out",
+      "cefr": "B2",
+      "meaning": "固定短语：指出；指明；明确说明（正式观点表达）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1018,
+      "word": "exchange",
+      "cefr": "B2",
+      "meaning": "n.&v. 交流；交换；兑换（固定搭配cultural exchanges）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1019,
+      "word": "pioneer",
+      "cefr": "B2",
+      "meaning": "n. 先锋；先驱 v. 开创；开拓；率先使用",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1020,
+      "word": "custom",
+      "cefr": "B2",
+      "meaning": "n. 风俗；习俗；（复数customs）风土人情；海关",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1021,
+      "word": "geography",
+      "cefr": "B1",
+      "meaning": "n. 地理；地形；地理环境",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1022,
+      "word": "plain",
+      "cefr": "B2",
+      "meaning": "n. 平原；（复数the Central Plains）中原 adj. 平的；普通的",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1023,
+      "word": "broaden",
+      "cefr": "B2",
+      "meaning": "v. 拓宽；开阔；增长（固定搭配broaden horizons）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1024,
+      "word": "mission",
+      "cefr": "B2",
+      "meaning": "n. 任务；使命；外交出使（without后接名词性成分）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1025,
+      "word": "fabric",
+      "cefr": "B2",
+      "meaning": "n. 织物；布料；丝织品（固定搭配silk fabrics）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1026,
+      "word": "region",
+      "cefr": "B2",
+      "meaning": "n. 地区；区域；行政区（固定专有名词the Western Regions 西域）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1028,
+      "word": "great",
+      "cefr": "B1",
+      "meaning": "adj. 伟大的；极大的；优异的（同义替换outstanding）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1029,
+      "word": "fearless",
+      "cefr": "B2",
+      "meaning": "adj. 无畏的；大胆的；不怕的（对应brave）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1030,
+      "word": "several",
+      "cefr": "B1",
+      "meaning": "adj. 几个的；若干的 pron. 几个（同义替换numerous）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1031,
+      "word": "problem",
+      "cefr": "B1",
+      "meaning": "n. 问题；难题；困难（同义替换difficulty）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1032,
+      "word": "travel",
+      "cefr": "B1",
+      "meaning": "v. 长途出行；游历；行进 n. 旅行（同义替换journey）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1033,
+      "word": "commercial",
+      "cefr": "B2",
+      "meaning": "adj. 商业的；商务的；贸易的（对应trade）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1034,
+      "word": "relationship",
+      "cefr": "B2",
+      "meaning": "n. 关系；联系；情感关系（对应正式relations）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1035,
+      "word": "special",
+      "cefr": "B1",
+      "meaning": "adj. 特殊的；特别的；专用的（同义替换unique）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1036,
+      "word": "significantly",
+      "cefr": "B2",
+      "meaning": "adv. 显著地；明显地；重大地（同义替换greatly）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1037,
+      "word": "human",
+      "cefr": "B1",
+      "meaning": "n. 人；人类 adj. 人类的（对应people）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1038,
+      "word": "people",
+      "cefr": "A2",
+      "meaning": "n. 人；人们；民众（对应humans，更贴合日常语境）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1039,
+      "word": "say",
+      "cefr": "A2",
+      "meaning": "v. 说；讲；说明（过去式said，对应point out）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1040,
+      "word": "communication",
+      "cefr": "B2",
+      "meaning": "n. 沟通；交流；通讯（对应exchange）",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1041,
+      "word": "overcome difficulties",
+      "cefr": "固定搭配",
+      "meaning": "固定短语：克服困难；战胜难关<br>【例句】We can finally overcome difficulties as long as we keep trying. 只要坚持尝试，我们最终能克服困难。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1042,
+      "word": "trade relations",
+      "cefr": "固定搭配",
+      "meaning": "固定短语：通商关系；贸易往来<br>【例句】The two countries established stable trade relations after the agreement. 签订协议后，两国建立了稳定的通商关系。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1043,
+      "word": "the Silk Road",
+      "cefr": "专有名词",
+      "meaning": "专有名词：丝绸之路（固定语序，不可颠倒）<br>【例句】The Silk Road connected different cultures across Asia and Europe. 丝绸之路连接了亚洲和欧洲的不同文化。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1044,
+      "word": "local customs",
+      "cefr": "固定搭配",
+      "meaning": "固定短语：当地风俗；风土人情<br>【例句】Tourists should respect local customs when they visit a new place. 游客到新地方游玩时应当尊重当地风土人情。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1045,
+      "word": "the Central Plains",
+      "cefr": "专有名词",
+      "meaning": "专有地理名词：中原（中国古代核心区域）<br>【例句】Many ancient capitals of China were located in the Central Plains. 中国很多古都都坐落于中原地区。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1046,
+      "word": "broaden one's horizons",
+      "cefr": "固定搭配",
+      "meaning": "固定短语：开阔视野；拓宽眼界<br>【例句】Reading different books can greatly broaden our horizons. 阅读不同的书籍能极大开阔我们的视野。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1047,
+      "word": "cultural exchanges",
+      "cefr": "固定搭配",
+      "meaning": "固定短语：文化交流；双向文化往来<br>【例句】Student communication programs promote cultural exchanges between countries. 学生交流项目推动了国家间的文化交流。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1048,
+      "word": "the Han Dynasty",
+      "cefr": "专有名词",
+      "meaning": "专有历史名词：汉朝；汉代<br>【例句】Zhang Qian made his famous journeys to the West in the Han Dynasty. 张骞在汉朝完成了著名的出使西域行程。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1049,
+      "word": "the Western Regions",
+      "cefr": "专有名词",
+      "meaning": "专有历史名词：西域（汉代对西部区域的统称）<br>【例句】Zhang Qian brought back new crops and information from the Western Regions. 张骞从西域带回了新作物和信息。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1050,
+      "word": "would have done",
+      "cefr": "语法结构",
+      "meaning": "含蓄虚拟语气：对过去事实相反假设，表“本会做某事”<br>【写译例句】Without your help, we would have missed the important chance. 如果没有你的帮助，我们本会错过这个重要机会。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1051,
+      "word": "现在分词作伴随状语",
+      "cefr": "语法结构",
+      "meaning": "doing放句首，表主句动作的伴随状态，替代并列简单句<br>【写作例句】Holding a notebook, she walked into the classroom quietly. 她拿着笔记本，安静走进教室。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1052,
+      "word": "现在分词作结果状语",
+      "cefr": "语法结构",
+      "meaning": "主句后接doing，表动作带来的自然而然的结果<br>【写作例句】The new policy reduced pollution, making the city cleaner than before. 新政策减少了污染，让城市比以前更干净。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1053,
+      "word": "As非限定性定语从句",
+      "cefr": "语法结构",
+      "meaning": "As引导，表“正如…”，正式引出普遍观点<br>【写作万能例句】As is known to all, practice is the key to learning a skill. 众所周知，练习是学会技能的关键。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    },
+    {
+      "id": 1054,
+      "word": "nor并列否定",
+      "cefr": "语法结构",
+      "meaning": "否定句后用nor衔接另一否定内容，避免重复谓语<br>【写作例句】I do not like this plan, nor will I take part in it. 我不喜欢这个计划，也不会参与它。",
+      "addDate": "2026-11-26",
+      "isCustom": true
+    }
+  ],
+  "writePhrases": [
+    {
+      "id": 3000,
+      "word": "in recent years",
+      "cefr": "写作短语",
+      "meaning": "近年来，用于开头引出现象",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3001,
+      "word": "with the development of",
+      "cefr": "写作短语",
+      "meaning": "随着……的发展，开头背景句",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3002,
+      "word": "it is widely believed that",
+      "cefr": "写作句式",
+      "meaning": "人们普遍认为，引出大众观点",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3003,
+      "word": "on the contrary",
+      "cefr": "逻辑短语",
+      "meaning": "相反，转折对比",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3004,
+      "word": "in contrast",
+      "cefr": "逻辑短语",
+      "meaning": "相比之下，对比论证",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3005,
+      "word": "in spite of",
+      "cefr": "逻辑短语",
+      "meaning": "尽管，表让步",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3006,
+      "word": "due to",
+      "cefr": "逻辑短语",
+      "meaning": "因为；由于，表原因",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3007,
+      "word": "as a result",
+      "cefr": "逻辑短语",
+      "meaning": "因此；结果，表因果",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3008,
+      "word": "in addition",
+      "cefr": "逻辑短语",
+      "meaning": "此外，递进衔接",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3009,
+      "word": "what's more",
+      "cefr": "逻辑短语",
+      "meaning": "而且；此外，递进",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3010,
+      "word": "take ... as an example",
+      "cefr": "写作短语",
+      "meaning": "以……为例，举例论证",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3011,
+      "word": "in fact",
+      "cefr": "逻辑短语",
+      "meaning": "事实上，强调事实",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3012,
+      "word": "from my perspective",
+      "cefr": "观点短语",
+      "meaning": "在我看来，引出个人观点",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3013,
+      "word": "hold the view that",
+      "cefr": "观点句式",
+      "meaning": "认为……，正式表达观点",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3014,
+      "word": "be in favor of",
+      "cefr": "观点短语",
+      "meaning": "支持；赞成，表立场",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3015,
+      "word": "object to",
+      "cefr": "观点短语",
+      "meaning": "反对，表相反立场",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3016,
+      "word": "attach importance to",
+      "cefr": "写作短语",
+      "meaning": "重视，强调重要性",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3017,
+      "word": "focus on",
+      "cefr": "写作短语",
+      "meaning": "聚焦于，表关注",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3018,
+      "word": "have a great influence on",
+      "cefr": "影响短语",
+      "meaning": "对……有巨大影响，描述影响",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3019,
+      "word": "be beneficial to",
+      "cefr": "影响短语",
+      "meaning": "对……有益，描述好处",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3020,
+      "word": "be harmful to",
+      "cefr": "影响短语",
+      "meaning": "对……有害，描述弊端",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3021,
+      "word": "benefit from",
+      "cefr": "影响短语",
+      "meaning": "从……中获益，表受益",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3022,
+      "word": "bring about",
+      "cefr": "写作短语",
+      "meaning": "带来；引起，表引发结果",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3023,
+      "word": "give rise to",
+      "cefr": "写作短语",
+      "meaning": "引起；导致，正式表引发问题",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3024,
+      "word": "pros and cons",
+      "cefr": "写作短语",
+      "meaning": "利弊，正反论证",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3025,
+      "word": "take measures",
+      "cefr": "措施短语",
+      "meaning": "采取措施，提对策",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3026,
+      "word": "take action",
+      "cefr": "措施短语",
+      "meaning": "采取行动，呼吁行动",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3027,
+      "word": "work out solutions",
+      "cefr": "措施短语",
+      "meaning": "制定解决方案，提对策",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3028,
+      "word": "deal with",
+      "cefr": "措施短语",
+      "meaning": "处理；应对，解决问题",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3029,
+      "word": "cope with",
+      "cefr": "措施短语",
+      "meaning": "处理；应对，应对困难",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3030,
+      "word": "address the problem",
+      "cefr": "写作短语",
+      "meaning": "解决问题，正式书面表达",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3031,
+      "word": "make efforts to do",
+      "cefr": "措施短语",
+      "meaning": "努力做某事，表付出行动",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3032,
+      "word": "make use of",
+      "cefr": "措施短语",
+      "meaning": "利用，利用资源/机会",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3033,
+      "word": "rely on",
+      "cefr": "措施短语",
+      "meaning": "依靠；依赖，表依托",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3034,
+      "word": "be supposed to do",
+      "cefr": "写作短语",
+      "meaning": "应该做某事，提建议",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3035,
+      "word": "in conclusion",
+      "cefr": "总结短语",
+      "meaning": "总之，总结收尾",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3036,
+      "word": "all in all",
+      "cefr": "总结短语",
+      "meaning": "总而言之，总结",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3037,
+      "word": "to sum up",
+      "cefr": "总结短语",
+      "meaning": "总而言之，概括全文",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3038,
+      "word": "in the long run",
+      "cefr": "总结短语",
+      "meaning": "从长远来看，长期影响",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3039,
+      "word": "only in this way can we",
+      "cefr": "总结句式",
+      "meaning": "只有这样我们才能，倒装收尾呼吁",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3040,
+      "word": "economic development",
+      "cefr": "翻译短语",
+      "meaning": "经济发展",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3041,
+      "word": "social progress",
+      "cefr": "翻译短语",
+      "meaning": "社会进步",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3042,
+      "word": "living standard",
+      "cefr": "翻译短语",
+      "meaning": "生活水平",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3043,
+      "word": "public service",
+      "cefr": "翻译短语",
+      "meaning": "公共服务",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3044,
+      "word": "infrastructure construction",
+      "cefr": "翻译短语",
+      "meaning": "基础设施建设",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3045,
+      "word": "poverty alleviation",
+      "cefr": "翻译短语",
+      "meaning": "扶贫",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3046,
+      "word": "population aging",
+      "cefr": "翻译短语",
+      "meaning": "人口老龄化",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3047,
+      "word": "social security",
+      "cefr": "翻译短语",
+      "meaning": "社会保障",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3048,
+      "word": "reform and opening-up",
+      "cefr": "翻译短语",
+      "meaning": "改革开放",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3049,
+      "word": "sustainable development",
+      "cefr": "翻译短语",
+      "meaning": "可持续发展",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3050,
+      "word": "common prosperity",
+      "cefr": "翻译短语",
+      "meaning": "共同富裕",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3051,
+      "word": "scientific and technological innovation",
+      "cefr": "翻译短语",
+      "meaning": "科技创新",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3052,
+      "word": "advanced technology",
+      "cefr": "翻译短语",
+      "meaning": "先进技术",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3053,
+      "word": "artificial intelligence",
+      "cefr": "翻译短语",
+      "meaning": "人工智能",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3054,
+      "word": "digital economy",
+      "cefr": "翻译短语",
+      "meaning": "数字经济",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3055,
+      "word": "mobile payment",
+      "cefr": "翻译短语",
+      "meaning": "移动支付",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3056,
+      "word": "online education",
+      "cefr": "翻译短语",
+      "meaning": "在线教育",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3057,
+      "word": "higher education",
+      "cefr": "翻译短语",
+      "meaning": "高等教育",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3058,
+      "word": "traditional Chinese culture",
+      "cefr": "翻译短语",
+      "meaning": "中国传统文化",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3059,
+      "word": "cultural heritage",
+      "cefr": "翻译短语",
+      "meaning": "文化遗产",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3060,
+      "word": "historical site",
+      "cefr": "翻译短语",
+      "meaning": "历史古迹",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3061,
+      "word": "traditional festival",
+      "cefr": "翻译短语",
+      "meaning": "传统节日",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3062,
+      "word": "cultural confidence",
+      "cefr": "翻译短语",
+      "meaning": "文化自信",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3063,
+      "word": "pass down",
+      "cefr": "翻译短语",
+      "meaning": "传承",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3064,
+      "word": "environmental protection",
+      "cefr": "翻译短语",
+      "meaning": "环境保护",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3065,
+      "word": "environmental pollution",
+      "cefr": "翻译短语",
+      "meaning": "环境污染",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3066,
+      "word": "climate change",
+      "cefr": "翻译短语",
+      "meaning": "气候变化",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3067,
+      "word": "global warming",
+      "cefr": "翻译短语",
+      "meaning": "全球变暖",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3068,
+      "word": "low-carbon lifestyle",
+      "cefr": "翻译短语",
+      "meaning": "低碳生活",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3069,
+      "word": "natural resources",
+      "cefr": "翻译短语",
+      "meaning": "自然资源",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3070,
+      "word": "wild animals",
+      "cefr": "翻译短语",
+      "meaning": "野生动物",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3071,
+      "word": "urge sb to do sth",
+      "cefr": "写作搭配",
+      "meaning": "敦促某人做某事<br>【写作例句】The government urges the public to save energy in daily life.",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3072,
+      "word": "Haste makes waste",
+      "cefr": "写作谚语",
+      "meaning": "欲速则不达，可直接用于论证",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3073,
+      "word": "refrain from",
+      "cefr": "写作搭配",
+      "meaning": "克制；避免做某事<br>【例句】Citizens should refrain from dropping litter in public places.",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3074,
+      "word": "the last resort",
+      "cefr": "写作短语",
+      "meaning": "最后手段；应急办法",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3075,
+      "word": "cast doubt on",
+      "cefr": "写作搭配",
+      "meaning": "对……表示怀疑，表达质疑",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3076,
+      "word": "cast light on",
+      "cefr": "写作搭配",
+      "meaning": "阐明；解释清楚问题",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3077,
+      "word": "first and foremost",
+      "cefr": "写作短语",
+      "meaning": "首先；首要的是，分点论证第一点",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3078,
+      "word": "emerge as",
+      "cefr": "写译搭配",
+      "meaning": "成为；兴起<br>【例句】New energy has emerged as a key solution to pollution.",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3079,
+      "word": "in emergency",
+      "cefr": "翻译短语",
+      "meaning": "在紧急情况下",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3080,
+      "word": "be overwhelmed by",
+      "cefr": "写作搭配",
+      "meaning": "被……压得不知所措；应接不暇<br>【例句】Many students are overwhelmed by heavy study tasks.",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3081,
+      "word": "regulate behavior",
+      "cefr": "写译搭配",
+      "meaning": "规范行为，规则类话题常用",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3082,
+      "word": "resort to",
+      "cefr": "写作搭配",
+      "meaning": "求助于；诉诸（常指不好的手段）",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3083,
+      "word": "be haunted by",
+      "cefr": "写作搭配",
+      "meaning": "被……萦绕；被困扰，描述心理/问题",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3084,
+      "word": "have insight into",
+      "cefr": "写作搭配",
+      "meaning": "对……有深刻见解，观点类话题",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    },
+    {
+      "id": 3085,
+      "word": "the foreseeable future",
+      "cefr": "写作短语",
+      "meaning": "可预见的未来，结尾展望常用",
+      "addDate": "2026-12-01",
+      "isWritePhrase": true
+    }
+  ]
+}
