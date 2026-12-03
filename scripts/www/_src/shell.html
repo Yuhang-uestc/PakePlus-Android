@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="color-scheme" content="light">
+<title>六级词汇 · 课程配套复盘</title>
+<style>
+/*@STYLE@*/
+</style>
+</head>
+<body>
+<div class="app container" id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <main class="home-view active" id="homeView">
+    <header class="page-header">
+      <div class="page-title">六级词汇<span class="page-title-sub">· 课程配套复盘</span></div>
+      <div class="page-desc">按单元学习 · 三关记忆 · 艾宾浩斯复习</div>
+    </header>
+
+    <section class="quick-actions" aria-label="复习入口">
+      <button class="quick-btn today" type="button" onclick="startTodayReview()">
+        <span class="q-label">📅 当日复盘</span><span class="q-num" id="todayCount">0</span>
+      </button>
+      <button class="quick-btn week" type="button" onclick="startWeekReview()">
+        <span class="q-label">🗓️ 本周复盘</span><span class="q-num" id="weekCount">0</span>
+      </button>
+      <button class="quick-btn review" type="button" onclick="startScheduledReview()">
+        <span class="q-label">🔁 今日待复习</span><span class="q-num" id="reviewCount">0</span>
+      </button>
+    </section>
+
+    <div class="row-actions">
+      <button class="ghost-btn wide" type="button" onclick="startMasteredRecheck()">🔍 已掌握旧词补验证（选择 + 拼写）</button>
+    </div>
+
+    <section class="backup-row">
+      <button class="backup-btn" type="button" id="btnExport">💾 导出备份</button>
+      <button class="backup-btn" type="button" id="btnImport">📂 导入备份</button>
+      <button class="backup-btn" type="button" id="btnRestoreSeed">🧩 恢复内置词库</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stats-row">
+        <span class="stats-label">已学单词</span>
+        <span class="stats-value" id="learnedNum">0 / 0</span>
+      </div>
+      <div class="progress"><div class="progress-fill" id="mainProgress" style="width:0%"></div></div>
+      <div class="stats-sub" id="statsSub">词库与进度都只存在本机 · 可导出到另一台设备 · 连续 3 次一眼识别即移出复习队列</div>
+    </section>
+
+    <div class="mode-tabs" role="tablist">
+      <div class="mode-tab active" role="tab" data-mode="unit">📚 按单元学习</div>
+      <div class="mode-tab" role="tab" data-mode="random">🎲 随机打乱自测</div>
+    </div>
+
+    <div class="tab-panel active" id="panel-unit">
+      <div id="unitNav"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-random">
+      <div class="random-range-card">
+        <div class="range-title">选择自测范围</div>
+        <div class="range-desc">随机打乱顺序自测；「当日/本周复盘」已放在顶部，这里只留真正不同的范围</div>
+        <div class="range-grid">
+          <button class="range-btn" type="button" data-range="all"><b>全部已学 · 随机 20</b><span>从学过的词里随机抽 20 个</span></button>
+          <button class="range-btn" type="button" data-range="unknown"><b>当前未掌握</b><span>还没拿到「一眼识别」的词</span></button>
+          <button class="range-btn" type="button" data-range="historyUnknown"><b>最难的 30 个</b><span>按「还没记住」的次数排前 30</span></button>
+          <button class="range-btn" type="button" data-range="wrongSpell"><b>拼写易错词</b><span>选择题或拼写错过的词</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 学习页 ==================== -->
+  <section class="study-view" id="studyView">
+    <div class="study-head">
+      <button class="back-btn" type="button" onclick="backHome()">← 返回</button>
+      <div class="study-head-main">
+        <div class="study-title" id="studyTitle"></div>
+        <div class="study-counter" id="studyCounter"></div>
+      </div>
+    </div>
+
+    <div class="study-progress"><div class="study-progress-fill" id="studyProgressFill"></div></div>
+
+    <div class="stage-chips" id="stageChips" aria-hidden="true">
+      <span class="stage-chip" data-stage="0"><i>1</i>认词</span>
+      <span class="stage-chip" data-stage="1"><i>2</i>选义</span>
+      <span class="stage-chip" data-stage="2"><i>3</i>拼写</span>
+    </div>
+
+    <div id="cardArea"></div>
+
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" type="button" id="prevBtn" onclick="goPrev()">← 上一个</button>
+      <button class="nav-btn flip-btn" type="button" onclick="flipCurrent()">翻面</button>
+      <button class="nav-btn" type="button" id="nextBtn" onclick="goNext()">下一个 →</button>
+    </div>
+
+    <div class="action-row" id="actionRow">
+      <button class="action-btn btn-unknown" type="button" onclick="stayAtFlipStage()">😵 还没记住<span>留在本关</span></button>
+      <button class="action-btn btn-known" type="button" onclick="goToChoiceStage()">🤔 我有印象<span>去做选择题</span></button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast-layer" id="toastLayer" aria-live="polite"></div>
+
+<!-- 单词编辑弹窗 -->
+<div class="modal-layer" id="wordEditor" hidden>
+  <div class="modal-mask" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="weTitle">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title" id="weTitle">编辑单词</div>
+        <p class="modal-sub" id="weSub"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close="1" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field"><span>单词</span><input id="weWord" type="text" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span>释义</span><textarea id="weMeaning" rows="3"></textarea></label>
+      <label class="field"><span>写作句型</span><textarea id="weWriting" rows="3"></textarea></label>
+      <label class="field"><span>翻译例句</span><textarea id="weTranslation" rows="2"></textarea></label>
+      <div class="field-tip" id="weTip"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="danger-btn" type="button" id="weDelete" hidden>删除</button>
+      <div class="spacer"></div>
+      <button class="ghost-btn" type="button" id="weReset" hidden>恢复默认</button>
+      <button class="ghost-btn" type="button" data-close="1">取消</button>
+      <button class="primary-btn" type="button" id="weSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/*@DATA@*/
+/*@WRITING@*/
+/*@APP@*/
+</script>
+</body>
+</html>
