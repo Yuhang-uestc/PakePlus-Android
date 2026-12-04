@@ -1917,14 +1917,73 @@ function nextCustomId() {
 function nextWriteId() {
   const used = new Set(Object.keys(progress).map(String));
   writePhrases.forEach((w) => used.add(String(w.id)));
-  let max = 3999;
+  let max = 2999;
   used.forEach((id) => {
     if (/^\d+$/.test(id)) {
       const n = Number(id);
-      if (n >= 3000 && n < 4000 && n > max) max = n;
+      // 写译词占用 3000 以上，没有上限：之前写成 n < 4000，导致 max 永远停在 3999，
+      // 于是每个新词都拿到同一个 id 4000（编辑其中一个会连带改掉全部）。
+      if (n >= 3000 && n > max) max = n;
     }
   });
-  return nextFreeId(max + 1, 4000, (id) => used.has(String(id)));
+  return nextFreeId(max + 1, max + 1000, (id) => used.has(String(id)));
+}
+
+/**
+ * 修掉历史数据里的重复 id（旧版写译词全部变成 4000 的那批）。
+ * 保留第一个持有该 id 的词条，其余重新分配 id，并给它们建立各自的进度。
+ * 返回修复条数，0 表示没有重复。
+ */
+function repairDuplicateIds() {
+  const seen = new Set();
+  const claim = (id) => {
+    const s = String(id);
+    if (seen.has(s)) return false;
+    seen.add(s);
+    return true;
+  };
+  UNITS.forEach((u) => (u.groups || []).forEach((g) => (g.words || []).forEach((w) => claim(w.id))));
+
+  let fixed = 0;
+  const nextId = (floor) => {
+    let max = floor - 1;
+    seen.forEach((s) => {
+      if (/^\d+$/.test(s)) {
+        const n = Number(s);
+        if (n >= floor && n > max) max = n;
+      }
+    });
+    return String(max + 1);
+  };
+  const fixList = (list, floor) => {
+    list.forEach((w) => {
+      if (!w || w.word == null) return;
+      if (claim(w.id)) return;
+      const newId = nextId(floor);
+      w.id = newId;
+      claim(newId);
+      if (!progress[newId]) {
+        progress[newId] = {
+          status: 'unknown', stage: STAGE_FLIP, learnDate: w.addDate || null,
+          reviewStage: 0, unknownCount: 1, lastReview: null
+        };
+      }
+      delete wordEdits[newId];
+      fixed++;
+    });
+  };
+
+  fixList(customWords, 1000);
+  fixList(writePhrases, 3000);
+  if (!fixed) return 0;
+
+  saveCustomData();
+  persistKey(WRITE_PHRASE_KEY, writePhrases, 'write_phrases_backup.json');
+  if (Native.ok) Native.write('write_phrases_backup.json', writePhrases);
+  saveProgress();
+  saveWordEdits();
+  invalidateWordIndex();
+  return fixed;
 }
 
 /** localStorage 的读写都是同步的，这里保留同步写入以兼容原有调用点 */
@@ -2476,6 +2535,8 @@ async function importBackup(event) {
   }
 
   invalidateWordIndex();
+  // 备份里可能带着历史重复 id（旧版写译词全 4000 那批），合并后顺手修一次
+  repairDuplicateIds();
   ensureProgressForWords();
   await flushNative();
   if (typeof renderUnits === 'function') renderUnits();
@@ -3802,6 +3863,7 @@ async function boot() {
   loadWordEdits();
   loadEssays();
   await loadWritePhrases();
+  const fixedIds = repairDuplicateIds();
   migrateSeed();
   migrateProgressStage();
   seedFromInitial();
@@ -3815,6 +3877,9 @@ async function boot() {
 
   if (restored.length) {
     setTimeout(() => toast('已从本机备份恢复：' + restored.join('、'), 'ok', 3200), 400);
+  }
+  if (fixedIds > 0) {
+    setTimeout(() => toast('已修复 ' + fixedIds + ' 条重复 ID 的词条', 'ok', 2800), 700);
   }
   document.documentElement.classList.add('ready');
 }
