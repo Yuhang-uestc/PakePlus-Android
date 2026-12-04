@@ -195,6 +195,7 @@ async function boot() {
   loadWordEdits();
   loadEssays();
   await loadWritePhrases();
+  const fixedIds = repairDuplicateIds();
   migrateSeed();
   migrateProgressStage();
   seedFromInitial();
@@ -208,6 +209,9 @@ async function boot() {
 
   if (restored.length) {
     setTimeout(() => toast('已从本机备份恢复：' + restored.join('、'), 'ok', 3200), 400);
+  }
+  if (fixedIds > 0) {
+    setTimeout(() => toast('已修复 ' + fixedIds + ' 条重复 ID 的词条', 'ok', 2800), 700);
   }
   document.documentElement.classList.add('ready');
 }
