@@ -788,6 +788,31 @@ button:disabled{ cursor:default; }
   .study-view.stage-flip #cardArea{ min-height:52vh; }
 }
 
+/* 写译词条：正面是中文提示（看中文想英文） */
+.card-prompt{
+  max-width:560px; margin:0 auto 14px; text-align:center;
+  font-size:21px; font-weight:700; line-height:1.55; color:var(--ink);
+  outline:none; border-radius:10px; padding:4px 8px;
+}
+.card-prompt:focus{ background:var(--primary-soft); box-shadow:0 0 0 2px rgba(79,70,229,.16); }
+@media (max-width:640px){ .card-prompt{ font-size:19px; } }
+
+.spell-skeleton{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.06em; color:var(--ink);
+}
+.spell-result.hint{ color:var(--ink2); }
+
+
+/* 写译例句填空 */
+.spell-example{
+  margin:10px 0 0; padding:10px 12px; border-radius:10px;
+  background:var(--primary-soft); color:var(--ink2);
+  font-size:13.5px; line-height:1.85; font-family:Georgia,"Songti SC",serif;
+}
+.spell-example .blank{ color:var(--primary); letter-spacing:1px; }
+.spell-result .spell-example{ background:transparent; padding:8px 0 0; font-size:13px; }
+
 </style>
 </head>
 <body>
@@ -940,6 +965,96 @@ const defaultCustomWords = [{"id":1000,"word":"figure","cefr":"自定义","meani
 // 独立写译词库
 const defaultWritePhrases = [{"id":3000,"word":"in recent years","cefr":"写作短语","meaning":"近年来，用于开头引出现象","addDate":"2026-12-01","isWritePhrase":true},{"id":3001,"word":"with the development of","cefr":"写作短语","meaning":"随着……的发展，开头背景句","addDate":"2026-12-01","isWritePhrase":true},{"id":3002,"word":"it is widely believed that","cefr":"写作句式","meaning":"人们普遍认为，引出大众观点","addDate":"2026-12-01","isWritePhrase":true},{"id":3003,"word":"on the contrary","cefr":"逻辑短语","meaning":"相反，转折对比","addDate":"2026-12-01","isWritePhrase":true},{"id":3004,"word":"in contrast","cefr":"逻辑短语","meaning":"相比之下，对比论证","addDate":"2026-12-01","isWritePhrase":true},{"id":3005,"word":"in spite of","cefr":"逻辑短语","meaning":"尽管，表让步","addDate":"2026-12-01","isWritePhrase":true},{"id":3006,"word":"due to","cefr":"逻辑短语","meaning":"因为；由于，表原因","addDate":"2026-12-01","isWritePhrase":true},{"id":3007,"word":"as a result","cefr":"逻辑短语","meaning":"因此；结果，表因果","addDate":"2026-12-01","isWritePhrase":true},{"id":3008,"word":"in addition","cefr":"逻辑短语","meaning":"此外，递进衔接","addDate":"2026-12-01","isWritePhrase":true},{"id":3009,"word":"what's more","cefr":"逻辑短语","meaning":"而且；此外，递进","addDate":"2026-12-01","isWritePhrase":true},{"id":3010,"word":"take ... as an example","cefr":"写作短语","meaning":"以……为例，举例论证","addDate":"2026-12-01","isWritePhrase":true},{"id":3011,"word":"in fact","cefr":"逻辑短语","meaning":"事实上，强调事实","addDate":"2026-12-01","isWritePhrase":true},{"id":3012,"word":"from my perspective","cefr":"观点短语","meaning":"在我看来，引出个人观点","addDate":"2026-12-01","isWritePhrase":true},{"id":3013,"word":"hold the view that","cefr":"观点句式","meaning":"认为……，正式表达观点","addDate":"2026-12-01","isWritePhrase":true},{"id":3014,"word":"be in favor of","cefr":"观点短语","meaning":"支持；赞成，表立场","addDate":"2026-12-01","isWritePhrase":true},{"id":3015,"word":"object to","cefr":"观点短语","meaning":"反对，表相反立场","addDate":"2026-12-01","isWritePhrase":true},{"id":3016,"word":"attach importance to","cefr":"写作短语","meaning":"重视，强调重要性","addDate":"2026-12-01","isWritePhrase":true},{"id":3017,"word":"focus on","cefr":"写作短语","meaning":"聚焦于，表关注","addDate":"2026-12-01","isWritePhrase":true},{"id":3018,"word":"have a great influence on","cefr":"影响短语","meaning":"对……有巨大影响，描述影响","addDate":"2026-12-01","isWritePhrase":true},{"id":3019,"word":"be beneficial to","cefr":"影响短语","meaning":"对……有益，描述好处","addDate":"2026-12-01","isWritePhrase":true},{"id":3020,"word":"be harmful to","cefr":"影响短语","meaning":"对……有害，描述弊端","addDate":"2026-12-01","isWritePhrase":true},{"id":3021,"word":"benefit from","cefr":"影响短语","meaning":"从……中获益，表受益","addDate":"2026-12-01","isWritePhrase":true},{"id":3022,"word":"bring about","cefr":"写作短语","meaning":"带来；引起，表引发结果","addDate":"2026-12-01","isWritePhrase":true},{"id":3023,"word":"give rise to","cefr":"写作短语","meaning":"引起；导致，正式表引发问题","addDate":"2026-12-01","isWritePhrase":true},{"id":3024,"word":"pros and cons","cefr":"写作短语","meaning":"利弊，正反论证","addDate":"2026-12-01","isWritePhrase":true},{"id":3025,"word":"take measures","cefr":"措施短语","meaning":"采取措施，提对策","addDate":"2026-12-01","isWritePhrase":true},{"id":3026,"word":"take action","cefr":"措施短语","meaning":"采取行动，呼吁行动","addDate":"2026-12-01","isWritePhrase":true},{"id":3027,"word":"work out solutions","cefr":"措施短语","meaning":"制定解决方案，提对策","addDate":"2026-12-01","isWritePhrase":true},{"id":3028,"word":"deal with","cefr":"措施短语","meaning":"处理；应对，解决问题","addDate":"2026-12-01","isWritePhrase":true},{"id":3029,"word":"cope with","cefr":"措施短语","meaning":"处理；应对，应对困难","addDate":"2026-12-01","isWritePhrase":true},{"id":3030,"word":"address the problem","cefr":"写作短语","meaning":"解决问题，正式书面表达","addDate":"2026-12-01","isWritePhrase":true},{"id":3031,"word":"make efforts to do","cefr":"措施短语","meaning":"努力做某事，表付出行动","addDate":"2026-12-01","isWritePhrase":true},{"id":3032,"word":"make use of","cefr":"措施短语","meaning":"利用，利用资源/机会","addDate":"2026-12-01","isWritePhrase":true},{"id":3033,"word":"rely on","cefr":"措施短语","meaning":"依靠；依赖，表依托","addDate":"2026-12-01","isWritePhrase":true},{"id":3034,"word":"be supposed to do","cefr":"写作短语","meaning":"应该做某事，提建议","addDate":"2026-12-01","isWritePhrase":true},{"id":3035,"word":"in conclusion","cefr":"总结短语","meaning":"总之，总结收尾","addDate":"2026-12-01","isWritePhrase":true},{"id":3036,"word":"all in all","cefr":"总结短语","meaning":"总而言之，总结","addDate":"2026-12-01","isWritePhrase":true},{"id":3037,"word":"to sum up","cefr":"总结短语","meaning":"总而言之，概括全文","addDate":"2026-12-01","isWritePhrase":true},{"id":3038,"word":"in the long run","cefr":"总结短语","meaning":"从长远来看，长期影响","addDate":"2026-12-01","isWritePhrase":true},{"id":3039,"word":"only in this way can we","cefr":"总结句式","meaning":"只有这样我们才能，倒装收尾呼吁","addDate":"2026-12-01","isWritePhrase":true},{"id":3040,"word":"economic development","cefr":"翻译短语","meaning":"经济发展","addDate":"2026-12-01","isWritePhrase":true},{"id":3041,"word":"social progress","cefr":"翻译短语","meaning":"社会进步","addDate":"2026-12-01","isWritePhrase":true},{"id":3042,"word":"living standard","cefr":"翻译短语","meaning":"生活水平","addDate":"2026-12-01","isWritePhrase":true},{"id":3043,"word":"public service","cefr":"翻译短语","meaning":"公共服务","addDate":"2026-12-01","isWritePhrase":true},{"id":3044,"word":"infrastructure construction","cefr":"翻译短语","meaning":"基础设施建设","addDate":"2026-12-01","isWritePhrase":true},{"id":3045,"word":"poverty alleviation","cefr":"翻译短语","meaning":"扶贫","addDate":"2026-12-01","isWritePhrase":true},{"id":3046,"word":"population aging","cefr":"翻译短语","meaning":"人口老龄化","addDate":"2026-12-01","isWritePhrase":true},{"id":3047,"word":"social security","cefr":"翻译短语","meaning":"社会保障","addDate":"2026-12-01","isWritePhrase":true},{"id":3048,"word":"reform and opening-up","cefr":"翻译短语","meaning":"改革开放","addDate":"2026-12-01","isWritePhrase":true},{"id":3049,"word":"sustainable development","cefr":"翻译短语","meaning":"可持续发展","addDate":"2026-12-01","isWritePhrase":true},{"id":3050,"word":"common prosperity","cefr":"翻译短语","meaning":"共同富裕","addDate":"2026-12-01","isWritePhrase":true},{"id":3051,"word":"scientific and technological innovation","cefr":"翻译短语","meaning":"科技创新","addDate":"2026-12-01","isWritePhrase":true},{"id":3052,"word":"advanced technology","cefr":"翻译短语","meaning":"先进技术","addDate":"2026-12-01","isWritePhrase":true},{"id":3053,"word":"artificial intelligence","cefr":"翻译短语","meaning":"人工智能","addDate":"2026-12-01","isWritePhrase":true},{"id":3054,"word":"digital economy","cefr":"翻译短语","meaning":"数字经济","addDate":"2026-12-01","isWritePhrase":true},{"id":3055,"word":"mobile payment","cefr":"翻译短语","meaning":"移动支付","addDate":"2026-12-01","isWritePhrase":true},{"id":3056,"word":"online education","cefr":"翻译短语","meaning":"在线教育","addDate":"2026-12-01","isWritePhrase":true},{"id":3057,"word":"higher education","cefr":"翻译短语","meaning":"高等教育","addDate":"2026-12-01","isWritePhrase":true},{"id":3058,"word":"traditional Chinese culture","cefr":"翻译短语","meaning":"中国传统文化","addDate":"2026-12-01","isWritePhrase":true},{"id":3059,"word":"cultural heritage","cefr":"翻译短语","meaning":"文化遗产","addDate":"2026-12-01","isWritePhrase":true},{"id":3060,"word":"historical site","cefr":"翻译短语","meaning":"历史古迹","addDate":"2026-12-01","isWritePhrase":true},{"id":3061,"word":"traditional festival","cefr":"翻译短语","meaning":"传统节日","addDate":"2026-12-01","isWritePhrase":true},{"id":3062,"word":"cultural confidence","cefr":"翻译短语","meaning":"文化自信","addDate":"2026-12-01","isWritePhrase":true},{"id":3063,"word":"pass down","cefr":"翻译短语","meaning":"传承","addDate":"2026-12-01","isWritePhrase":true},{"id":3064,"word":"environmental protection","cefr":"翻译短语","meaning":"环境保护","addDate":"2026-12-01","isWritePhrase":true},{"id":3065,"word":"environmental pollution","cefr":"翻译短语","meaning":"环境污染","addDate":"2026-12-01","isWritePhrase":true},{"id":3066,"word":"climate change","cefr":"翻译短语","meaning":"气候变化","addDate":"2026-12-01","isWritePhrase":true},{"id":3067,"word":"global warming","cefr":"翻译短语","meaning":"全球变暖","addDate":"2026-12-01","isWritePhrase":true},{"id":3068,"word":"low-carbon lifestyle","cefr":"翻译短语","meaning":"低碳生活","addDate":"2026-12-01","isWritePhrase":true},{"id":3069,"word":"natural resources","cefr":"翻译短语","meaning":"自然资源","addDate":"2026-12-01","isWritePhrase":true},{"id":3070,"word":"wild animals","cefr":"翻译短语","meaning":"野生动物","addDate":"2026-12-01","isWritePhrase":true},{"id":3071,"word":"urge sb to do sth","cefr":"写作搭配","meaning":"敦促某人做某事<br>【写作例句】The government urges the public to save energy in daily life.","addDate":"2026-12-01","isWritePhrase":true},{"id":3072,"word":"Haste makes waste","cefr":"写作谚语","meaning":"欲速则不达，可直接用于论证","addDate":"2026-12-01","isWritePhrase":true},{"id":3073,"word":"refrain from","cefr":"写作搭配","meaning":"克制；避免做某事<br>【例句】Citizens should refrain from dropping litter in public places.","addDate":"2026-12-01","isWritePhrase":true},{"id":3074,"word":"the last resort","cefr":"写作短语","meaning":"最后手段；应急办法","addDate":"2026-12-01","isWritePhrase":true},{"id":3075,"word":"cast doubt on","cefr":"写作搭配","meaning":"对……表示怀疑，表达质疑","addDate":"2026-12-01","isWritePhrase":true},{"id":3076,"word":"cast light on","cefr":"写作搭配","meaning":"阐明；解释清楚问题","addDate":"2026-12-01","isWritePhrase":true},{"id":3077,"word":"first and foremost","cefr":"写作短语","meaning":"首先；首要的是，分点论证第一点","addDate":"2026-12-01","isWritePhrase":true},{"id":3078,"word":"emerge as","cefr":"写译搭配","meaning":"成为；兴起<br>【例句】New energy has emerged as a key solution to pollution.","addDate":"2026-12-01","isWritePhrase":true},{"id":3079,"word":"in emergency","cefr":"翻译短语","meaning":"在紧急情况下","addDate":"2026-12-01","isWritePhrase":true},{"id":3080,"word":"be overwhelmed by","cefr":"写作搭配","meaning":"被……压得不知所措；应接不暇<br>【例句】Many students are overwhelmed by heavy study tasks.","addDate":"2026-12-01","isWritePhrase":true},{"id":3081,"word":"regulate behavior","cefr":"写译搭配","meaning":"规范行为，规则类话题常用","addDate":"2026-12-01","isWritePhrase":true},{"id":3082,"word":"resort to","cefr":"写作搭配","meaning":"求助于；诉诸（常指不好的手段）","addDate":"2026-12-01","isWritePhrase":true},{"id":3083,"word":"be haunted by","cefr":"写作搭配","meaning":"被……萦绕；被困扰，描述心理/问题","addDate":"2026-12-01","isWritePhrase":true},{"id":3084,"word":"have insight into","cefr":"写作搭配","meaning":"对……有深刻见解，观点类话题","addDate":"2026-12-01","isWritePhrase":true},{"id":3085,"word":"the foreseeable future","cefr":"写作短语","meaning":"可预见的未来，结尾展望常用","addDate":"2026-12-01","isWritePhrase":true}];
 let writePhrases = defaultWritePhrases.map((w) => ({ ...w }));
+/* 写译词库例句（代码侧常量，不写入 seed / localStorage）
+   格式：'词条小写': [ '英文例句（含原形词条）', '中文意思' ]
+   含省略号/占位符的词条（如 take ... as an example、urge sb to do sth）不提供。 */
+const WRITE_EXAMPLES = {
+  'in recent years': ['In recent years, online shopping has changed our daily life.', '近年来，网购改变了我们的日常生活。'],
+  'with the development of': ['With the development of technology, our life has become much easier.', '随着科技的发展，我们的生活便利了许多。'],
+  'it is widely believed that': ['It is widely believed that reading makes a person wiser.', '人们普遍认为，阅读让人更有智慧。'],
+  'on the contrary': ['Some say exams are useless; on the contrary, they help us find our gaps.', '有人说考试没用；恰恰相反，它帮我们找到薄弱点。'],
+  'in contrast': ['City life is busy; in contrast, country life is quiet and slow.', '城市生活忙碌；相比之下，乡村生活安静而缓慢。'],
+  'in spite of': ['In spite of the heavy rain, the students still went to school on time.', '尽管下着大雨，学生们仍按时到校。'],
+  'due to': ['The flight was delayed due to the heavy snow.', '由于大雪，航班延误了。'],
+  'as a result': ['He studied hard, and as a result, he passed the exam easily.', '他学习刻苦，因此轻松通过了考试。'],
+  'in addition': ['In addition, we should also pay attention to our health.', '此外，我们还应该注意身体健康。'],
+  "what's more": ["What's more, the new library is open to everyone for free.", '而且，新图书馆对所有人免费开放。'],
+  'in fact': ['In fact, most students need more sleep than they get.', '事实上，大多数学生需要的睡眠比他们实际得到的更多。'],
+  'from my perspective': ['From my perspective, honesty matters more than grades.', '在我看来，诚实比成绩更重要。'],
+  'hold the view that': ['Many teachers hold the view that practice makes perfect.', '许多老师认为熟能生巧。'],
+  'be in favor of': ['Most parents are in favor of the new school policy.', '大多数家长支持这项新校规。'],
+  'object to': ['Some residents object to building a factory near the river.', '一些居民反对在河边建工厂。'],
+  'attach importance to': ['We should attach importance to mental health.', '我们应该重视心理健康。'],
+  'focus on': ['Students should focus on their studies instead of their phones.', '学生应该专注于学习，而不是手机。'],
+  'have a great influence on': ['Parents have a great influence on their children.', '父母对孩子有巨大的影响。'],
+  'be beneficial to': ['Regular exercise is beneficial to both body and mind.', '规律运动对身心都有益。'],
+  'be harmful to': ['Staying up late is harmful to your health.', '熬夜对健康有害。'],
+  'benefit from': ['Many farmers benefit from the new technology.', '许多农民从这项新技术中受益。'],
+  'bring about': ['The new policy will bring about many changes in our daily life.', '新政策会给我们的日常生活带来许多变化。'],
+  'give rise to': ['The heavy traffic may give rise to serious air pollution.', '拥堵的交通可能引起严重的空气污染。'],
+  'pros and cons': ['We should weigh the pros and cons before making a decision.', '做决定前我们应该权衡利弊。'],
+  'take measures': ['The government should take measures to protect the environment.', '政府应该采取措施保护环境。'],
+  'take action': ['It is time for us to take action to save water.', '是我们采取行动节约用水的时候了。'],
+  'work out solutions': ['Experts are trying to work out solutions to the traffic problem.', '专家们正努力制定解决交通问题的方案。'],
+  'deal with': ['We must learn to deal with pressure in a healthy way.', '我们必须学会以健康的方式应对压力。'],
+  'cope with': ['Many old people find it hard to cope with new technology.', '许多老人觉得很难应对新技术。'],
+  'address the problem': ['The city has taken steps to address the problem of waste.', '该市已采取措施解决垃圾问题。'],
+  'make efforts to do': ['We should make efforts to reduce food waste.', '我们应该努力减少食物浪费。'],
+  'make use of': ['Students can make use of free time to read more books.', '学生可以利用空闲时间多读书。'],
+  'rely on': ['We should not rely on our parents for everything.', '我们不应该事事依赖父母。'],
+  'be supposed to do': ['Students are supposed to finish their homework on time.', '学生应该按时完成作业。'],
+  'in conclusion': ['In conclusion, hard work is the key to success.', '总之，努力是成功的关键。'],
+  'all in all': ['All in all, the trip was tiring but unforgettable.', '总而言之，这次旅行很累但令人难忘。'],
+  'to sum up': ['To sum up, both sides have good reasons.', '总而言之，双方都有充分的理由。'],
+  'in the long run': ['In the long run, honesty will bring you more friends.', '从长远来看，诚实会给你带来更多朋友。'],
+  'only in this way can we': ['Only in this way can we build a better society.', '只有这样我们才能建设更好的社会。'],
+  'economic development': ["Economic development has improved people's living standard.", '经济发展提高了人们的生活水平。'],
+  'social progress': ['Education is an important force behind social progress.', '教育是社会进步的重要力量。'],
+  'living standard': ["People's living standard has risen greatly in the past ten years.", '过去十年人们的生活水平大幅提高。'],
+  'public service': ['The city provides better public service for old people.', '这座城市为老年人提供更好的公共服务。'],
+  'infrastructure construction': ['Infrastructure construction has made travel much easier.', '基础设施建设让出行方便了许多。'],
+  'poverty alleviation': ['Poverty alleviation has changed the lives of millions of farmers.', '扶贫改变了数百万农民的生活。'],
+  'population aging': ['Population aging brings new challenges to health care.', '人口老龄化为医疗带来新的挑战。'],
+  'social security': ['A good social security system helps people feel safe.', '良好的社会保障体系让人有安全感。'],
+  'reform and opening-up': ['Reform and opening-up has brought China great changes.', '改革开放给中国带来了巨大变化。'],
+  'sustainable development': ['We must follow the road of sustainable development.', '我们必须走可持续发展之路。'],
+  'common prosperity': ['Common prosperity is a goal shared by everyone.', '共同富裕是大家共同的目标。'],
+  'scientific and technological innovation': ['Scientific and technological innovation drives the future of our country.', '科技创新驱动国家的未来。'],
+  'advanced technology': ['Advanced technology makes medical treatment safer.', '先进技术让医疗更安全。'],
+  'artificial intelligence': ['Artificial intelligence is changing the way we work.', '人工智能正在改变我们的工作方式。'],
+  'digital economy': ['The digital economy grows fast in many cities.', '数字经济在许多城市快速发展。'],
+  'mobile payment': ['Mobile payment is widely used in daily shopping.', '移动支付在日常购物中被广泛使用。'],
+  'online education': ['Online education allows students to study at home.', '在线教育让学生可以在家学习。'],
+  'higher education': ['More and more young people receive higher education.', '越来越多的年轻人接受高等教育。'],
+  'traditional chinese culture': ['Traditional Chinese culture is loved by people around the world.', '中国传统文化受到世界各地人们的喜爱。'],
+  'cultural heritage': ['We should protect cultural heritage for future generations.', '我们应该为后代保护文化遗产。'],
+  'historical site': ['The historical site attracts thousands of visitors every year.', '这处历史古迹每年吸引成千上万的游客。'],
+  'traditional festival': ['The Spring Festival is the most important traditional festival in China.', '春节是中国最重要的传统节日。'],
+  'cultural confidence': ['Cultural confidence helps us tell Chinese stories well.', '文化自信帮助我们讲好中国故事。'],
+  'pass down': ['Old people pass down traditional skills to the young.', '老人们把传统技艺传给年轻人。'],
+  'environmental protection': ['Environmental protection needs the efforts of everyone.', '环境保护需要每个人的努力。'],
+  'environmental pollution': ['Environmental pollution has become a serious problem.', '环境污染已经成为一个严重问题。'],
+  'climate change': ['Climate change affects farmers in many countries.', '气候变化影响着许多国家的农民。'],
+  'global warming': ['Global warming is a danger to wild animals.', '全球变暖对野生动物构成威胁。'],
+  'low-carbon lifestyle': ['A low-carbon lifestyle helps save energy.', '低碳生活方式有助于节约能源。'],
+  'natural resources': ['We should not waste natural resources.', '我们不应该浪费自然资源。'],
+  'wild animals': ['We must protect wild animals and their homes.', '我们必须保护野生动物及其栖息地。'],
+  'haste makes waste': ['Haste makes waste, so take your time and check the answer.', '欲速则不达，所以慢慢来，检查一下答案。'],
+  'refrain from': ['Students should refrain from using phones in class.', '学生应该避免在课堂上使用手机。'],
+  'the last resort': ['Staying up late should be the last resort for students.', '熬夜应该是学生最后的手段。'],
+  'cast doubt on': ['Some new facts cast doubt on his story.', '一些新事实让人怀疑他的说法。'],
+  'cast light on': ['The study can cast light on how children learn words.', '这项研究有助于阐明儿童如何学习词汇。'],
+  'first and foremost': ['First and foremost, we should protect our health.', '首先，也是最重要的，我们应该保护健康。'],
+  'emerge as': ['New energy will emerge as a major power source.', '新能源将成为主要的能源来源。'],
+  'in emergency': ['In emergency, stay calm and call for help.', '遇到紧急情况，保持冷静并求助。'],
+  'be overwhelmed by': ["Don't be overwhelmed by a single failure.", '不要被一次失败压垮。'],
+  'regulate behavior': ['Laws help regulate behavior in public places.', '法律有助于规范公共场所的行为。'],
+  'resort to': ['We should not resort to cheating when we are in trouble.', '遇到困难时我们不应诉诸作弊。'],
+  'be haunted by': ['Do not be haunted by the mistakes you made.', '不要被过去的错误困扰。'],
+  'have insight into': ['Good writers have insight into human nature.', '优秀的作家对人性有深刻的洞察。'],
+  'the foreseeable future': ['Online learning will stay for the foreseeable future.', '在可预见的未来，在线学习将继续存在。']
+};
+
 
 /* ================= 写译卡模板（_src/writing.js） ================= */
 /* 写译范文模板（原样取自重构前版本，仅把编辑区改成 data-essay-area、去掉发音按钮）。
@@ -1195,7 +1310,9 @@ function esc(value) {
 }
 /** 先转义再换行，用于任意用户文本 */
 function br(value) {
-  return esc(value).replace(/\r\n|\r|\n/g, '<br>');
+  // 数据里的换行有 \n 和字面量 <br> 两种写法，统一成真正的换行再转义
+  const normalized = String(value == null ? '' : value).replace(/<br\s*\/?>/gi, '\n');
+  return esc(normalized).replace(/\r\n|\r|\n/g, '<br>');
 }
 function pad2(n) { return String(n).padStart(2, '0'); }
 
@@ -2273,6 +2390,8 @@ function getWordIntervals(word) {
 }
 
 function needSpelling(word) {
+  // 写译词库走「汉译英」，必须有拼写关（长词组用宽松判定，见 spellCandidates）
+  if (word && word.isWritePhrase) return true;
   return /^[a-zA-Z'-]+$/.test(String(word.word || '').trim());
 }
 
@@ -3047,6 +3166,7 @@ let baseStudyTitle = '';
 let originalAllWords = [];
 let sessionDone = new Set();
 let lastMarkedAt = 0;
+let spellHintUsed = false; // 本次拼写是否看过首字母骨架
 let lastMarkedId = null;
 let tapGuardUntil = 0;
 
@@ -3128,11 +3248,54 @@ function currentWord() {
   return task ? findWordById(task.wordId) : null;
 }
 
-function updateStudyChrome(task, p) {
+const isWriteItem = (w) => !!(w && w.isWritePhrase);
+
+/** 写译词条的拼写判定：忽略大小写、标点、省略号；"A / B" 命中任一侧都算对 */
+function spellNormalize(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u0060]/g, "'")
+    .replace(/\.{2,}|\u2026/g, ' ')
+    .replace(/[^a-z0-9' ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function spellCandidates(word) {
+  const raw = String((word && word.word) || '');
+  const set = new Set();
+  const full = spellNormalize(raw);
+  if (full) set.add(full);
+  raw.split(/\s*[\/|\uFF5C]\s*|\u6216/).forEach((part) => {
+    const one = spellNormalize(part);
+    if (one) set.add(one);
+  });
+  return Array.from(set);
+}
+
+/** 首字母骨架：hold the view that → h___ t__ v___ t___ */
+function spellSkeleton(word) {
+  return String((word && word.word) || '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => {
+      const letters = token.replace(/[^A-Za-z']/g, '');
+      if (!letters) return token;
+      return letters[0] + '_'.repeat(Math.max(0, letters.length - 1));
+    })
+    .join(' ');
+}
+
+function stageNameOf(task, word) {
+  if (isWriteItem(word)) return task.stage === STAGE_SPELL ? '拼写关' : '回忆关';
+  return STAGE_NAMES[task.stage] || '第一关 · 认词';
+}
+
+function updateStudyChrome(task, p, word) {
   const counter = $('studyCounter');
   if (counter) {
     const pos = '第 ' + (currentIndex + 1) + ' / ' + currentStudyList.length + ' 个';
-    const stageName = STAGE_NAMES[task.stage] || '第一关 · 认词';
+    const stageName = stageNameOf(task, word);
     const knownOf = originalAllWords.filter((w) => progress[w.id] && progress[w.id].status === 'known').length;
     const knownText = '已掌握 ' + knownOf + ' / ' + (originalAllWords.length || currentStudyList.length);
     if (isQuickReview()) counter.textContent = quickReviewLabel() + ' · ' + pos + ' · ' + knownText;
@@ -3153,11 +3316,13 @@ function updateStudyChrome(task, p) {
   if (chips) {
     const stage = task.stage;
     const isReview = isQuickReview();
+    const labels = isWriteItem(word) ? ['回忆', '拼写'] : ['认词', '选义', '拼写'];
+    const stageIdx = isWriteItem(word) ? (stage === STAGE_SPELL ? 1 : 0) : stage;
     chips.innerHTML = isReview
       ? '<span class="stage-chip active"><i>✓</i>' + quickReviewLabel() + ' · 点“记住了”完成本轮</span>'
-      : ['认词', '选义', '拼写'].map((label, i) => {
-          const cls = i === stage ? 'active' : (i < stage ? 'done' : '');
-          return '<span class="stage-chip ' + cls + '"><i>' + (i < stage ? '✓' : (i + 1)) + '</i>' + label + '</span>';
+      : labels.map((label, i) => {
+          const cls = i === stageIdx ? 'active' : (i < stageIdx ? 'done' : '');
+          return '<span class="stage-chip ' + cls + '"><i>' + (i < stageIdx ? '✓' : (i + 1)) + '</i>' + label + '</span>';
         }).join('<span class="stage-sep">›</span>');
   }
 
@@ -3178,6 +3343,7 @@ function flipCardHtml(word, p) {
   const unknownCount = (p && p.unknownCount) || 0;
   const metaLine = cardMeta(word);
   const isReview = isQuickReview();
+  const write = isWriteItem(word);
 
   const editField = (label, field, value, multiline) =>
     '<div class="field">' +
@@ -3186,22 +3352,38 @@ function flipCardHtml(word, p) {
         ' data-wid="' + esc(word.id) + '" data-field="' + field + '">' + (value ? esc(value).replace(/\n/g, '<br>') : '<span class="ph">点击填写</span>') + '</div>' +
     '</div>';
 
+  const statusRow =
+    '<div class="card-status ' + status.cls + '">' + status.text + '</div>' +
+    (unknownCount > 0 ? '<div class="card-hint muted">历史模糊 ' + unknownCount + ' 次</div>' : '') +
+    (metaLine ? '<div class="card-hint">' + metaLine + '</div>' : '');
+
+  const front = write
+    ? '<div class="card-prompt editable" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="meaning">' +
+        (getWordField(word, 'meaning') ? br(getWordField(word, 'meaning')) : '<span class="ph">点击填写中文提示</span>') +
+      '</div>' +
+      statusRow +
+      '<div class="flip-tip">看中文，先在心里想出英文 · 点开卡片核对</div>' +
+      '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '想起来了 → 点“我有印象”去拼写') + '</div>'
+    : '<div class="card-word" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="word">' + esc(word.word) + '</div>' +
+      statusRow +
+      '<div class="flip-tip">点击卡片看释义 · 单词本身也能直接改</div>' +
+      '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '看一眼就认识 → 点“我有印象”到选择题') + '</div>';
+
+  const back = write
+    ? '<div class="back-word">' + esc(word.word) + '</div>' +
+      exampleHtml(word, false) +
+      editField('写作句型', 'writing', getWordField(word, 'writing'), true) +
+      editField('翻译', 'translation', getWordField(word, 'translation'), true) +
+      editField('中文提示（可改）', 'meaning', getWordField(word, 'meaning'), true)
+    : '<div class="back-word">' + esc(word.word) + '</div>' +
+      editField('释义', 'meaning', getWordField(word, 'meaning'), true) +
+      editField('例句', 'writing', getWordField(word, 'writing'), true) +
+      editField('翻译', 'translation', getWordField(word, 'translation'), true);
+
   return '<div class="flip-card" id="flipCard" data-act="flip">' +
       '<div class="flip-inner">' +
-        '<div class="flip-front">' +
-          '<div class="card-word" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="word">' + esc(word.word) + '</div>' +
-          '<div class="card-status ' + status.cls + '">' + status.text + '</div>' +
-          (unknownCount > 0 ? '<div class="card-hint muted">历史模糊 ' + unknownCount + ' 次</div>' : '') +
-          (metaLine ? '<div class="card-hint">' + metaLine + '</div>' : '') +
-          '<div class="flip-tip">点击卡片看释义 · 单词本身也能直接改</div>' +
-          '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '看一眼就认识 → 点“我有印象”到选择题') + '</div>' +
-        '</div>' +
-        '<div class="flip-back">' +
-          '<div class="back-word">' + esc(word.word) + '</div>' +
-          editField('释义', 'meaning', getWordField(word, 'meaning'), true) +
-          editField('例句', 'writing', getWordField(word, 'writing'), true) +
-          editField('翻译', 'translation', getWordField(word, 'translation'), true) +
-        '</div>' +
+        '<div class="flip-front">' + front + '</div>' +
+        '<div class="flip-back">' + back + '</div>' +
       '</div>' +
     '</div>';
 }
@@ -3213,8 +3395,9 @@ function renderFlipCard(word, p) {
   $('actionRow').innerHTML = isQuickReview()
     ? '<button class="action-btn btn-unknown" type="button" onclick="stayAtFlipStage()">没记住，稍后复习</button>' +
       '<button class="action-btn btn-known" type="button" onclick="goToChoiceStage()">记住了，完成复习</button>'
-    : '<button class="action-btn btn-unknown" type="button" onclick="stayAtFlipStage()">还没记住，留在本关</button>' +
-      '<button class="action-btn btn-known" type="button" onclick="goToChoiceStage()">我有印象，去做选择题</button>';
+    : '<button class="action-btn btn-unknown" type="button" onclick="stayAtFlipStage()">还没记住，稍后再练</button>' +
+      '<button class="action-btn btn-known" type="button" onclick="goToChoiceStage()">' +
+      (isWriteItem(word) ? '我有印象，去拼写' : '我有印象，去做选择题') + '</button>';
 }
 
 /* ---------------- 第二关：四选一 ---------------- */
@@ -3243,6 +3426,8 @@ function pickDistractors(word, count) {
 }
 
 function renderChoiceCard(word, p) {
+  // 写译词库只走「回忆 → 拼写」两关，这里只是兜底
+  if (isWriteItem(word)) { renderSpellingCard(word); return; }
   const distractors = pickDistractors(word, 3);
   const options = shuffleArray(
     [{ id: word.id, word: word.word, text: getWordField(word, 'meaning'), correct: true }].concat(
@@ -3299,13 +3484,29 @@ function handleChoiceAnswer(btn) {
     p.wrongCount = (p.wrongCount || 0) + 1;
     saveProgress();
     autoAddWrongWord(word);
+
+    // 选错的那个选项对应的词，也一起排回队尾重练
+    const pickedId = btn.dataset.id;
+    const pickedWord = btn.dataset.word || '';
+    if (pickedId && pickedId !== String(word.id)) {
+      const other = findWordById(pickedId);
+      if (other) {
+        const op = progress[other.id] || (progress[other.id] = defaultProgress());
+        op.unknownCount = (op.unknownCount || 0) + 1;
+        currentStudyList.push({ wordId: other.id, stage: STAGE_FLIP });
+        saveProgress();
+      }
+    }
+
     // 停留在本题：显示四个选项各自对应的英文单词，等用户看清后再继续
     const opts = quiz.querySelector('.options');
     if (opts) opts.classList.add('revealed');
     const actions = quiz.querySelector('#choiceActions');
     if (actions) {
       actions.innerHTML =
-        '<div class="reveal-tip">选错了。看清这四个词再继续，它们会重新排进队列。</div>' +
+        '<div class="reveal-tip">选错了：这题考的是 <b>' + esc(word.word) + '</b>' +
+          (pickedWord ? '，你选的 <b>' + esc(pickedWord) + '</b>' : '') +
+          '。这两个词都会重新排进队列重练。</div>' +
         '<button class="primary-btn" type="button" data-act="choice-continue">继续 · 重看这个词</button>';
     }
   }
@@ -3314,25 +3515,102 @@ function handleChoiceAnswer(btn) {
 function continueAfterChoice() {
   const quiz = document.querySelector('.quiz-card');
   if (!quiz || !quiz.dataset.answered) return;
-  backToFlipStage();
+  const word = currentWord();
+  if (!word) { goNext(); return; }
+  const p = progress[word.id] || (progress[word.id] = defaultProgress());
+  p.stage = STAGE_FLIP;
+  p.status = 'unknown';
+  p.unknownCount = (p.unknownCount || 0) + 1;
+  saveProgress();
+  // 原地把这张卡翻到背面看释义，同时再排一次队，稍后重练
+  currentStudyList.push({ wordId: word.id, stage: STAGE_FLIP });
+  const task = currentTask();
+  if (task) task.stage = STAGE_FLIP;
+  renderCurrentCard();
+  const card = $('flipCard');
+  if (card) card.classList.add('flipped');
+}
+/* ---------------- 写译例句（代码侧字典，构建时注入 WRITE_EXAMPLES） ---------------- */
+function exampleFor(word) {
+  if (!word || !word.isWritePhrase) return null;
+  const key = String(word.word || '').trim().toLowerCase();
+  if (typeof WRITE_EXAMPLES === 'undefined') return null;
+  const row = WRITE_EXAMPLES[key];
+  if (!row) return null;
+  return Array.isArray(row) ? { en: row[0], cn: row[1] || '' } : { en: String(row), cn: '' };
+}
+/** 在例句里找出词条对应的片段：允许 be 变形、允许词条尾部占位词（do/sth）缺失 */
+function findPhraseSpan(sentence, phrase) {
+  const s = sentence.toLowerCase();
+  const words = phrase.toLowerCase().split(/\s+/).filter(Boolean);
+  const beForms = ['be', 'is', 'are', 'was', 'were', 'am'];
+  for (let n = words.length; n >= 2; n--) {
+    const head = words.slice(0, n).join(' ');
+    let idx = s.indexOf(head);
+    if (idx < 0 && (words[0] === 'be' || beForms.indexOf(words[0]) >= 0)) {
+      const rest = words.slice(1, n).join(' ');
+      for (let i = 0; i < beForms.length; i++) {
+        const cand = beForms[i] + (rest ? ' ' + rest : '');
+        idx = s.indexOf(cand);
+        if (idx >= 0) return { start: idx, len: cand.length };
+      }
+    }
+    if (idx >= 0) return { start: idx, len: head.length };
+  }
+  return null;
 }
 
-/* ---------------- 第三关：拼写 ---------------- */
+function exampleHtml(word, masked) {
+  const ex = exampleFor(word);
+  if (!ex) return '';
+  const cls = masked ? 'spell-example blanked' : 'spell-example';
+  let body = esc(ex.en);
+  if (masked) {
+    const span = findPhraseSpan(ex.en, String(word.word || '').trim());
+    if (span) {
+      body = esc(ex.en.slice(0, span.start)) + '<b class="blank">______</b>' + esc(ex.en.slice(span.start + span.len));
+    }
+  }
+  return '<div class="' + cls + '">' + body +
+    (ex.cn ? '<div class="ex-cn">' + esc(ex.cn) + '</div>' : '') + '</div>';
+}
+
 function renderSpellingCard(word) {
+  spellHintUsed = false;
+  const write = isWriteItem(word);
+  const wordCount = String(word.word || '').trim().split(/\s+/).filter(Boolean).length;
   $('cardArea').innerHTML =
     '<div class="quiz-card">' +
-      '<div class="quiz-sub">根据释义拼出单词</div>' +
+      '<div class="quiz-sub">' + (write ? '看中文，拼出对应的英文表达' : '根据释义拼出单词') + '</div>' +
       '<div class="quiz-meaning">' + br(getWordField(word, 'meaning')) + '</div>' +
+      (write ? exampleHtml(word, true) : '') +
+      (write && wordCount > 1 ? '<div class="quiz-sub muted">共 ' + wordCount + ' 个单词 · 标点、大小写不计</div>' : '') +
       '<div class="spell-row">' +
-        '<input id="spellInput" class="spell-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里输入英文单词" onkeydown="if(event.key===\'Enter\'){event.preventDefault();handleSpellingSubmit(false);}">' +
+        '<input id="spellInput" class="spell-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' +
+          (write ? '输入英文表达' : '输入英文单词') + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();handleSpellingSubmit(false);}">' +
         '<button class="spell-submit" type="button" data-act="submit-spell">确认</button>' +
       '</div>' +
       '<div class="spell-result" id="spellResult"></div>' +
-      '<div class="spell-hint-row"><button class="ghost-btn" type="button" data-act="hint-spell">看首字母提示</button></div>' +
+      '<div class="spell-hint-row"><button class="ghost-btn" type="button" data-act="hint-spell">' +
+        (write ? '看首字母骨架' : '看首字母提示') + '</button></div>' +
       '<div class="kbd-hint">Enter 提交</div>' +
     '</div>';
   $('actionRow').style.display = 'none';
   setTimeout(() => { const input = $('spellInput'); if (input) input.focus(); }, 30);
+}
+
+/** 只给每个单词的首字母和长度，不直接给答案 */
+function showSpellHint() {
+  const word = currentWord();
+  if (!word) return;
+  const result = $('spellResult');
+  if (!result) return;
+  const wordCount = String(word.word || '').trim().split(/\s+/).filter(Boolean).length;
+  spellHintUsed = true;
+  result.innerHTML =
+    '提示：<b class="spell-skeleton">' + esc(spellSkeleton(word)) + '</b>' +
+    (wordCount > 1 ? '<br><span class="muted">共 ' + wordCount + ' 个单词，先想词，再逐词拼</span>' : '');
+  result.className = 'spell-result hint';
 }
 
 function handleSpellingSubmit(hintMode) {
@@ -3344,14 +3622,14 @@ function handleSpellingSubmit(hintMode) {
   const word = getAllWords().find(w => w.id === targetWordId) || currentWord();
   if (!word) return;
   const result = $('spellResult');
-  const value = input.value.trim().toLowerCase();
-  const answer = String(word.word).trim().toLowerCase();
+  const typed = spellNormalize(input.value);
 
-  if (!value) { if (result) { result.textContent = '先输入再提交'; result.className = 'spell-result err'; } return; }
+  if (!typed) { if (result) { result.textContent = '先输入再提交'; result.className = 'spell-result err'; } return; }
 
   const p = progress[word.id] || (progress[word.id] = defaultProgress());
+  const accepted = spellCandidates(word);
 
-  if (value === answer) {
+  if (accepted.indexOf(typed) !== -1) {
     p.correctCount = (p.correctCount || 0) + 1;
 
     // 这一次拼错过：即使现在拼对，也要打回列表重学，不能算过关
@@ -3371,7 +3649,21 @@ function handleSpellingSubmit(hintMode) {
 
     input.disabled = true;
     input.classList.add('correct');
-    if (result) { result.textContent = '✓ 拼写正确：' + word.word; result.className = 'spell-result ok'; }
+
+    // 看过首字母骨架：拼对也放队尾重练
+    if (spellHintUsed) {
+      spellHintUsed = false;
+      if (result) {
+        result.innerHTML = '✓ 拼写正确：' + esc(word.word) + exampleHtml(word, false) +
+          '<br><span class="spell-back">这次看了首字母提示，已排到队尾重新来。</span>';
+        result.className = 'spell-result warn';
+      }
+      saveProgress();
+      setTimeout(() => demoteToFlip(word), 1200);
+      return;
+    }
+
+    if (result) { result.innerHTML = '✓ 拼写正确：' + esc(word.word) + exampleHtml(word, false); result.className = 'spell-result ok'; }
     saveProgress();
     setTimeout(() => finishAllStages(word), 700);
   } else {
@@ -3409,6 +3701,9 @@ function renderCurrentCard() {
     p.status = task.stage === STAGE_MASTERED ? 'known' : 'unknown';
   }
 
+  // 写译词库只有「回忆 → 拼写」，历史数据里残留的 stage=1 直接按拼写处理
+  if (isWriteItem(word) && task.stage === STAGE_CHOICE) task.stage = STAGE_SPELL;
+
   const isFlip = !(task.stage === STAGE_CHOICE || task.stage === STAGE_SPELL);
   const navRow = $('navRow');
   if (navRow) navRow.style.display = isFlip ? 'flex' : 'none';
@@ -3422,7 +3717,7 @@ function renderCurrentCard() {
   } else {
     renderFlipCard(word, p);
   }
-  updateStudyChrome(task, p);
+  updateStudyChrome(task, p, word);
 }
 
 function flipCurrent() {
@@ -3464,15 +3759,11 @@ function stayAtFlipStage() {
   }
 
   if (isQuickReview()) { goNext(); return; }
-  const card = $('flipCard');
-  if (card) {
-    card.classList.remove('flipped');
-    renderCurrentCard();
-    const newCard = $('flipCard');
-    if (newCard) newCard.classList.add('flipped');
-  }
-}
 
+  // “留在本关”= 留在队列里：这个词排到队尾，先看下一个，不再原地做无变化的翻卡
+  currentStudyList.push({ wordId: word.id, stage: STAGE_FLIP });
+  goNext();
+}
 function goToChoiceStage() {
   const word = currentWord();
   if (!word) return;
@@ -3483,6 +3774,16 @@ function goToChoiceStage() {
     p.lastReview = getTodayStr();
     sessionDone.add(String(word.id));
     saveProgress();
+    goNext();
+    return;
+  }
+
+  // 写译词库没有选义关：回忆完先去看别的词，隔开一段再拼写，避免靠短时记忆
+  if (isWriteItem(word)) {
+    p.stage = STAGE_SPELL;
+    p.status = 'unknown';
+    saveProgress();
+    enqueueWithGap({wordId: word.id, stage: STAGE_SPELL}, 8);
     goNext();
     return;
   }
@@ -3524,6 +3825,7 @@ function backToFlipStage() {
 function backToChoiceStage() {
   const word = currentWord();
   if (!word) return;
+  if (isWriteItem(word)) { demoteToFlip(word); return; }
   const p = progress[word.id] || (progress[word.id] = defaultProgress());
   p.stage = STAGE_CHOICE;
   p.status = 'unknown';
@@ -3676,6 +3978,9 @@ function handleAction(el, e) {
     case 'answer':
       handleChoiceAnswer(el);
       return;
+    case 'choice-continue':
+      continueAfterChoice();
+      return;
     case 'flip':
       if (isTypingTarget(e.target) || (e.target.closest && e.target.closest('[data-field]'))) return;
       if (Date.now() < tapGuardUntil) return;
@@ -3726,14 +4031,7 @@ function handleAction(el, e) {
       handleSpellingSubmit(false);
       return;
     case 'hint-spell': {
-      const word = currentWord();
-      if (!word) return;
-      const answer = String(word.word);
-      const result = $('spellResult');
-      if (result) {
-        result.textContent = '提示：' + answer.slice(0, 1) + '… 共 ' + answer.length + ' 个字母';
-        result.className = 'spell-result hint';
-      }
+      showSpellHint();
       return;
     }
     default:
