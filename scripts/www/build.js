@@ -48,6 +48,7 @@ const dataBlock = [
   '// 独立写译词库',
   'const defaultWritePhrases = ' + J(seed.writePhrases) + ';',
   'let writePhrases = defaultWritePhrases.map((w) => ({ ...w }));',
+  read('write_examples.js'),
   ''
 ].join('\n');
 
