@@ -407,6 +407,8 @@ function getWordIntervals(word) {
 }
 
 function needSpelling(word) {
+  // 写译词库走「汉译英」，必须有拼写关（长词组用宽松判定，见 spellCandidates）
+  if (word && word.isWritePhrase) return true;
   return /^[a-zA-Z'-]+$/.test(String(word.word || '').trim());
 }
 
