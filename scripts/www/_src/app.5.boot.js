@@ -8,6 +8,9 @@ function handleAction(el, e) {
     case 'answer':
       handleChoiceAnswer(el);
       return;
+    case 'choice-continue':
+      continueAfterChoice();
+      return;
     case 'flip':
       if (isTypingTarget(e.target) || (e.target.closest && e.target.closest('[data-field]'))) return;
       if (Date.now() < tapGuardUntil) return;
@@ -58,14 +61,7 @@ function handleAction(el, e) {
       handleSpellingSubmit(false);
       return;
     case 'hint-spell': {
-      const word = currentWord();
-      if (!word) return;
-      const answer = String(word.word);
-      const result = $('spellResult');
-      if (result) {
-        result.textContent = '提示：' + answer.slice(0, 1) + '… 共 ' + answer.length + ' 个字母';
-        result.className = 'spell-result hint';
-      }
+      showSpellHint();
       return;
     }
     default:
