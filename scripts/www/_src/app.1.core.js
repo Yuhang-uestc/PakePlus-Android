@@ -49,7 +49,9 @@ function esc(value) {
 }
 /** 先转义再换行，用于任意用户文本 */
 function br(value) {
-  return esc(value).replace(/\r\n|\r|\n/g, '<br>');
+  // 数据里的换行有 \n 和字面量 <br> 两种写法，统一成真正的换行再转义
+  const normalized = String(value == null ? '' : value).replace(/<br\s*\/?>/gi, '\n');
+  return esc(normalized).replace(/\r\n|\r|\n/g, '<br>');
 }
 function pad2(n) { return String(n).padStart(2, '0'); }
 
