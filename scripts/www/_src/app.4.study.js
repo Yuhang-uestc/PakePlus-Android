@@ -206,18 +206,24 @@ function flipCardHtml(word, p) {
       statusRow +
       '<div class="flip-tip">看中文，先在心里想出英文 · 点开卡片核对</div>' +
       '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '想起来了 → 点“我有印象”去拼写') + '</div>'
-    : '<div class="card-word" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="word">' + esc(word.word) + '</div>' +
+    : '<div class="card-word-row"><div class="card-word" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="word">' + esc(word.word) + '</div>' +
+'<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="\u53d1\u97f3">\ud83d\udd0a</button>' +
+'</div>' +
       statusRow +
       '<div class="flip-tip">点击卡片看释义 · 单词本身也能直接改</div>' +
       '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '看一眼就认识 → 点“我有印象”到选择题') + '</div>';
 
   const back = write
-    ? '<div class="back-word">' + esc(word.word) + '</div>' +
+    ? '<div class="back-word-row"><div class="back-word">' + esc(word.word) + '</div>' +
+'<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="\u53d1\u97f3">\ud83d\udd0a</button>' +
+'</div>' +
       exampleHtml(word, false) +
       editField('写作句型', 'writing', getWordField(word, 'writing'), true) +
       editField('翻译', 'translation', getWordField(word, 'translation'), true) +
       editField('中文提示（可改）', 'meaning', getWordField(word, 'meaning'), true)
-    : '<div class="back-word">' + esc(word.word) + '</div>' +
+    : '<div class="back-word-row"><div class="back-word">' + esc(word.word) + '</div>' +
+'<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="\u53d1\u97f3">\ud83d\udd0a</button>' +
+'</div>' +
       editField('释义', 'meaning', getWordField(word, 'meaning'), true) +
       editField('例句', 'writing', getWordField(word, 'writing'), true) +
       editField('翻译', 'translation', getWordField(word, 'translation'), true);
@@ -600,7 +606,17 @@ function stayAtFlipStage() {
     saveProgress();
   }
 
-  if (isQuickReview()) { goNext(); return; }
+  if (isQuickReview()) {
+    // 复习时点“没记住”= 打回重学：状态降级、复习轮次清零、本词排到队尾稍后再看
+    p.status = 'unknown';
+    p.stage = STAGE_FLIP;
+    p.reviewStage = 0;
+    saveProgress();
+    currentStudyList.push({ wordId: word.id, stage: STAGE_FLIP });
+    toast('已打回重学，稍后会再出现', 'warn', 900);
+    goNext();
+    return;
+  }
 
   // “留在本关”= 留在队列里：这个词排到队尾，先看下一个，不再原地做无变化的翻卡
   currentStudyList.push({ wordId: word.id, stage: STAGE_FLIP });
@@ -613,6 +629,7 @@ function goToChoiceStage() {
 
   if (isQuickReview()) {
     p.reviewStage = (p.reviewStage || 0) + 1;
+    p.status = 'known';
     p.lastReview = getTodayStr();
     sessionDone.add(String(word.id));
     saveProgress();
