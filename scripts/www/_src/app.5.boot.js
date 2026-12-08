@@ -76,6 +76,12 @@ function onClick(e) {
   if (e.target.closest('#weDelete')) { deleteEditingWord(); return; }
   if (e.target.closest('#btnExport')) { exportBackup(); return; }
   if (e.target.closest('#btnImport')) { const f = $('importFile'); if (f) f.click(); return; }
+  const audioBtn = e.target.closest('.mini-audio');
+  if (audioBtn) { e.stopPropagation(); speak(audioBtn.dataset.word); return; }
+
+  const hiWord = e.target.closest('.highlight-word');
+  if (hiWord) { speak(hiWord.textContent); return; }
+
   if (e.target.closest('#btnRestoreSeed')) { restoreBuiltinWordbank(); return; }
 
   const tab = e.target.closest('.mode-tab');
