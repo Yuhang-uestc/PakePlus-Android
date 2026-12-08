@@ -79,6 +79,19 @@ function dateToStr(d) {
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 }
 function getTodayStr() { return dateToStr(new Date()); }
+
+/* 发音：原版用浏览器自带的语音合成（Android WebView / 桌面 Chrome 都支持） */
+function speak(text) {
+  if (!text) return;
+  if (!('speechSynthesis' in window)) { toast('当前环境不支持发音', 'err'); return; }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* 某些 WebView 会抛错，忽略即可 */ }
+}
 function getWeekStart() {
   const d = new Date();
   const day = d.getDay() || 7;
