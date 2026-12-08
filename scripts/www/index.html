@@ -236,13 +236,13 @@ button:disabled{ cursor:default; }
 .mini-word-text{ font-size:13.5px; font-weight:700; color:var(--ink); word-break:break-word; }
 .mini-word-item.is-known .mini-word-text{ color:var(--ink2); }
 .mini-word-state{
-  flex:none; margin-left:auto; font-size:10.5px; font-weight:700;
+  flex:none; font-size:10.5px; font-weight:700;
   color:var(--green-2); background:var(--green-soft); border-radius:999px;
   padding:1px 7px; opacity:0; transition:opacity .16s ease;
 }
 .mini-word-item.is-known .mini-word-state{ opacity:1; }
 .mini-edit-dot{
-  flex:none; font-size:10px; color:var(--ink3); opacity:.4; transition:opacity .16s ease;
+  flex:none; margin-left:auto; font-size:10px; color:var(--ink3); opacity:.4; transition:opacity .16s ease;
 }
 .mini-word-meaning{
   margin-top:2px; font-size:12px; line-height:1.62; color:var(--ink2);
@@ -813,6 +813,18 @@ button:disabled{ cursor:default; }
 .spell-example .blank{ color:var(--primary); letter-spacing:1px; }
 .spell-result .spell-example{ background:transparent; padding:8px 0 0; font-size:13px; }
 
+/* 发音按钮（还原原版） */
+.mini-audio{
+  flex:none; width:26px; height:26px; border-radius:8px; border:1px solid var(--line);
+  background:#fff; color:var(--ink2); font-size:13px; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:background .16s ease, transform .16s ease;
+}
+.mini-audio:hover{ background:var(--primary-soft); transform:scale(1.06); }
+.mini-audio:active{ transform:scale(.94); }
+.card-word-row, .back-word-row{ display:flex; align-items:center; gap:10px; justify-content:center; }
+.card-word-row .mini-audio, .back-word-row .mini-audio{ margin-top:6px; }
+
 </style>
 </head>
 <body>
@@ -1340,6 +1352,19 @@ function dateToStr(d) {
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 }
 function getTodayStr() { return dateToStr(new Date()); }
+
+/* 发音：原版用浏览器自带的语音合成（Android WebView / 桌面 Chrome 都支持） */
+function speak(text) {
+  if (!text) return;
+  if (!('speechSynthesis' in window)) { toast('当前环境不支持发音', 'err'); return; }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* 某些 WebView 会抛错，忽略即可 */ }
+}
 function getWeekStart() {
   const d = new Date();
   const day = d.getDay() || 7;
@@ -2682,9 +2707,12 @@ function wordRowHtml(word) {
   const deriv = !!word.isDerivative;
   return '<div class="mini-word-item' + (known ? ' is-known' : '') + '" data-word-id="' + esc(word.id) + '" role="button" tabindex="0" title="点击编辑">' +
       '<div class="mini-word-head">' +
+        '<span class="mini-word-left">' +
         '<span class="mini-word-text">' + (deriv ? '<span class="tag-deriv">派生</span>' : '') + esc(word.word) + '</span>' +
+        '<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="发音">🔊</button>' +
+        '</span>' +
         '<span class="mini-word-state">已掌握</span>' +
-        '<span class="mini-edit-dot">✏️</span>' +
+'<span class="mini-edit-dot">✏️</span>' +
       '</div>' +
       '<div class="mini-word-meaning">' +
         (deriv ? '<span class="mini-root">主词：' + esc(word.rootWord || '') + '</span> · ' : '') +
@@ -2795,6 +2823,7 @@ function buildUnitBlock(unit, ui) {
       total++;
       if (progress[w.id] && progress[w.id].status === 'known') done++;
       extractDerivatives(w).forEach((d) => {
+        if (!locateWord(d.id)) return;
         total++;
         if (progress[d.id] && progress[d.id].status === 'known') done++;
       });
@@ -2809,7 +2838,7 @@ function buildUnitBlock(unit, ui) {
     const words = [];
     group.words.forEach((w) => {
       words.push(applyEditsToWord(w));
-      extractDerivatives(w).forEach((d) => words.push(applyEditsToWord(d)));
+      extractDerivatives(w).forEach((d) => { if (locateWord(d.id)) words.push(applyEditsToWord(d)); });
     });
     const groupDone = words.filter((w) => progress[w.id] && progress[w.id].status === 'known').length;
     return groupCardHtml({
@@ -3066,7 +3095,7 @@ function startGroupStudy(unit, group) {
   const words = [];
   group.words.forEach((w) => {
     words.push(findWordById(w.id) || w);
-    extractDerivatives(w).forEach((d) => words.push(findWordById(d.id) || d));
+    extractDerivatives(w).forEach((d) => { const found = findWordById(d.id); if (found) words.push(found); });
   });
   beginStudy(words, 'group', unit.name + ' · ' + group.name);
 }
@@ -3364,18 +3393,24 @@ function flipCardHtml(word, p) {
       statusRow +
       '<div class="flip-tip">看中文，先在心里想出英文 · 点开卡片核对</div>' +
       '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '想起来了 → 点“我有印象”去拼写') + '</div>'
-    : '<div class="card-word" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="word">' + esc(word.word) + '</div>' +
+    : '<div class="card-word-row"><div class="card-word" contenteditable="true" spellcheck="false" data-wid="' + esc(word.id) + '" data-field="word">' + esc(word.word) + '</div>' +
+'<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="\u53d1\u97f3">\ud83d\udd0a</button>' +
+'</div>' +
       statusRow +
       '<div class="flip-tip">点击卡片看释义 · 单词本身也能直接改</div>' +
       '<div class="card-hint muted">' + (isReview ? '还记得就点下方“记住了”，忘记就点“没记住”' : '看一眼就认识 → 点“我有印象”到选择题') + '</div>';
 
   const back = write
-    ? '<div class="back-word">' + esc(word.word) + '</div>' +
+    ? '<div class="back-word-row"><div class="back-word">' + esc(word.word) + '</div>' +
+'<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="\u53d1\u97f3">\ud83d\udd0a</button>' +
+'</div>' +
       exampleHtml(word, false) +
       editField('写作句型', 'writing', getWordField(word, 'writing'), true) +
       editField('翻译', 'translation', getWordField(word, 'translation'), true) +
       editField('中文提示（可改）', 'meaning', getWordField(word, 'meaning'), true)
-    : '<div class="back-word">' + esc(word.word) + '</div>' +
+    : '<div class="back-word-row"><div class="back-word">' + esc(word.word) + '</div>' +
+'<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="\u53d1\u97f3">\ud83d\udd0a</button>' +
+'</div>' +
       editField('释义', 'meaning', getWordField(word, 'meaning'), true) +
       editField('例句', 'writing', getWordField(word, 'writing'), true) +
       editField('翻译', 'translation', getWordField(word, 'translation'), true);
@@ -3758,7 +3793,17 @@ function stayAtFlipStage() {
     saveProgress();
   }
 
-  if (isQuickReview()) { goNext(); return; }
+  if (isQuickReview()) {
+    // 复习时点“没记住”= 打回重学：状态降级、复习轮次清零、本词排到队尾稍后再看
+    p.status = 'unknown';
+    p.stage = STAGE_FLIP;
+    p.reviewStage = 0;
+    saveProgress();
+    currentStudyList.push({ wordId: word.id, stage: STAGE_FLIP });
+    toast('已打回重学，稍后会再出现', 'warn', 900);
+    goNext();
+    return;
+  }
 
   // “留在本关”= 留在队列里：这个词排到队尾，先看下一个，不再原地做无变化的翻卡
   currentStudyList.push({ wordId: word.id, stage: STAGE_FLIP });
@@ -3771,6 +3816,7 @@ function goToChoiceStage() {
 
   if (isQuickReview()) {
     p.reviewStage = (p.reviewStage || 0) + 1;
+    p.status = 'known';
     p.lastReview = getTodayStr();
     sessionDone.add(String(word.id));
     saveProgress();
@@ -4046,6 +4092,12 @@ function onClick(e) {
   if (e.target.closest('#weDelete')) { deleteEditingWord(); return; }
   if (e.target.closest('#btnExport')) { exportBackup(); return; }
   if (e.target.closest('#btnImport')) { const f = $('importFile'); if (f) f.click(); return; }
+  const audioBtn = e.target.closest('.mini-audio');
+  if (audioBtn) { e.stopPropagation(); speak(audioBtn.dataset.word); return; }
+
+  const hiWord = e.target.closest('.highlight-word');
+  if (hiWord) { speak(hiWord.textContent); return; }
+
   if (e.target.closest('#btnRestoreSeed')) { restoreBuiltinWordbank(); return; }
 
   const tab = e.target.closest('.mode-tab');
