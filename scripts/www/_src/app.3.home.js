@@ -15,9 +15,12 @@ function wordRowHtml(word) {
   const deriv = !!word.isDerivative;
   return '<div class="mini-word-item' + (known ? ' is-known' : '') + '" data-word-id="' + esc(word.id) + '" role="button" tabindex="0" title="点击编辑">' +
       '<div class="mini-word-head">' +
+        '<span class="mini-word-left">' +
         '<span class="mini-word-text">' + (deriv ? '<span class="tag-deriv">派生</span>' : '') + esc(word.word) + '</span>' +
+        '<button class="mini-audio" type="button" data-word="' + esc(word.word) + '" title="发音">🔊</button>' +
+        '</span>' +
         '<span class="mini-word-state">已掌握</span>' +
-        '<span class="mini-edit-dot">✏️</span>' +
+'<span class="mini-edit-dot">✏️</span>' +
       '</div>' +
       '<div class="mini-word-meaning">' +
         (deriv ? '<span class="mini-root">主词：' + esc(word.rootWord || '') + '</span> · ' : '') +
@@ -128,6 +131,7 @@ function buildUnitBlock(unit, ui) {
       total++;
       if (progress[w.id] && progress[w.id].status === 'known') done++;
       extractDerivatives(w).forEach((d) => {
+        if (!locateWord(d.id)) return;
         total++;
         if (progress[d.id] && progress[d.id].status === 'known') done++;
       });
@@ -142,7 +146,7 @@ function buildUnitBlock(unit, ui) {
     const words = [];
     group.words.forEach((w) => {
       words.push(applyEditsToWord(w));
-      extractDerivatives(w).forEach((d) => words.push(applyEditsToWord(d)));
+      extractDerivatives(w).forEach((d) => { if (locateWord(d.id)) words.push(applyEditsToWord(d)); });
     });
     const groupDone = words.filter((w) => progress[w.id] && progress[w.id].status === 'known').length;
     return groupCardHtml({
@@ -399,7 +403,7 @@ function startGroupStudy(unit, group) {
   const words = [];
   group.words.forEach((w) => {
     words.push(findWordById(w.id) || w);
-    extractDerivatives(w).forEach((d) => words.push(findWordById(d.id) || d));
+    extractDerivatives(w).forEach((d) => { const found = findWordById(d.id); if (found) words.push(found); });
   });
   beginStudy(words, 'group', unit.name + ' · ' + group.name);
 }
