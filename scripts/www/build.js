@@ -65,7 +65,9 @@ const appBlock = [
   read('app.2.data.js'),
   read('app.3.home.js'),
   read('app.4.study.js'),
-  read('app.5.boot.js')
+  read('app.5.boot.js'),
+  read('app.6.search.js'),
+  read('app.7.sync.js')
 ].join('\n\n');
 
 const html = read('shell.html')
@@ -102,6 +104,29 @@ if (!totalWords) throw new Error('词库为空');
 fs.writeFileSync(OUT, html, 'utf8');
 fs.writeFileSync(ROOT_COPY, html, 'utf8');
 
+/* ---------- 5. 词库热更新包 ---------- */
+const WB_PATH = path.join(ROOT, 'wordbank.json');
+const bankBody = {
+  units: seed.units.concat([seed.unit1201]),
+  customWords: seed.customWords,
+  writePhrases: seed.writePhrases
+};
+let wbVersion = 1;
+let wbUpdatedAt = new Date().toISOString();
+try {
+  const prevBank = JSON.parse(fs.readFileSync(WB_PATH, 'utf8'));
+  const prevBody = { units: prevBank.units, customWords: prevBank.customWords, writePhrases: prevBank.writePhrases };
+  if (JSON.stringify(prevBody) === JSON.stringify(bankBody)) {
+    /* 内容没变就不涨版本号，避免客户端白更新一次 */
+    wbVersion = Number(prevBank.version) || 1;
+    wbUpdatedAt = prevBank.updatedAt || wbUpdatedAt;
+  } else {
+    wbVersion = (Number(prevBank.version) || 0) + 1;
+  }
+} catch (e) { wbVersion = 1; }
+const wordbank = Object.assign({ version: wbVersion, updatedAt: wbUpdatedAt }, bankBody);
+fs.writeFileSync(WB_PATH, JSON.stringify(wordbank, null, 1), 'utf8');
+
 console.log('✅ 构建完成：' + OUT);
 console.log('   文件大小：' + (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1) + ' KB');
 console.log('   词库种子：' + totalWords + ' 条（课程 ' + countWords(seed.units) +
@@ -110,3 +135,4 @@ console.log('   词库种子：' + totalWords + ' 条（课程 ' + countWords(se
   ' + 写译词库 ' + seed.writePhrases.length + '）');
 console.log('   单元数：' + seed.units.length + ' + 1，写译模板：4 套');
 console.log('   已同步：' + path.basename(ROOT_COPY));
+console.log('   词库更新包：wordbank.json v' + wbVersion);
