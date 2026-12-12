@@ -253,6 +253,7 @@ function deleteCourseWord(id) {
     });
   });
   if (!removed) return false;
+  markWordDeleted(sid);
   saveCourseData();
   delete progress[sid];
   delete wordEdits[sid];
@@ -278,6 +279,8 @@ async function restoreBuiltinWordbank() {
     buttons: [{ label: '取消', value: null }, { label: '补回', value: true, kind: 'primary' }]
   });
   if (!ok) return;
+  // 这是「全部补回」的操作，顺手清空删除墓碑，让之前删掉的词也能回来
+  try { LS.set(DELETED_WORD_KEY, []); } catch (e) { /* ignore */ }
 
   let added = 0;
   seedUnits().forEach((su) => {
@@ -404,6 +407,22 @@ function getWordIntervals(word) {
   if (count >= 1 && count <= 2) { list.push(10, 14); }
   else if (count >= 3) { list.push(10, 14, 17, 19); }
   return list;
+}
+
+/** 复习计划的起算日：上次复习过就从那天算，否则从学会那天算 */
+function reviewBaseDate(p) {
+  if (!p) return '';
+  return p.lastReview || p.learnDate || '';
+}
+
+/** 这个词今天是否到期该复习（阶段全部走完就不再到期） */
+function isReviewDue(word) {
+  const p = progress[word.id];
+  if (!p || p.status !== 'known') return false;
+  const intervals = getWordIntervals(word);
+  const stage = p.reviewStage || 0;
+  if (stage >= intervals.length) return false;
+  return getDayDiff(reviewBaseDate(p)) >= intervals[stage];
 }
 
 function needSpelling(word) {
