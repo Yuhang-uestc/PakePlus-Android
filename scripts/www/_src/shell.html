@@ -17,9 +17,25 @@
   <!-- ==================== 首页 ==================== -->
   <main class="home-view active" id="homeView">
     <header class="page-header">
-      <div class="page-title">六级词汇<span class="page-title-sub">· 课程配套复盘</span></div>
-      <div class="page-desc">按单元学习 · 三关记忆 · 艾宾浩斯复习</div>
+      <div class="page-head-row">
+        <div>
+          <div class="page-title">六级词汇<span class="page-title-sub">· 课程配套复盘</span></div>
+          <div class="page-desc">按单元学习 · 三关记忆 · 艾宾浩斯复习</div>
+        </div>
+        <button class="icon-btn gear-btn" type="button" data-act="open-settings" title="设置 · 云同步 / 词库更新" aria-label="设置">⚙️</button>
+      </div>
     </header>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索单词 / 中文释义，输入即出候选" aria-label="搜索单词"
+               role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+        <button class="search-clear" id="searchClear" type="button" title="清空" aria-label="清空搜索" hidden>✕</button>
+      </div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="搜索候选" hidden></div>
+    </div>
 
     <section class="quick-actions" aria-label="复习入口">
       <button class="quick-btn today" type="button" onclick="startTodayReview()">
@@ -43,6 +59,12 @@
       <button class="backup-btn" type="button" id="btnRestoreSeed">🧩 恢复内置词库</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </section>
+
+    <div class="sync-tip" id="syncTip" hidden>
+      <span class="sync-tip-text" id="syncTipText"></span>
+      <button class="sync-tip-btn" type="button" id="syncTipRestore">恢复</button>
+      <button class="icon-btn sync-tip-close" type="button" id="syncTipClose" aria-label="忽略">✕</button>
+    </div>
 
     <section class="stats-bar">
       <div class="stats-row">
@@ -113,6 +135,64 @@
 <div class="toast-layer" id="toastLayer" aria-live="polite"></div>
 
 <!-- 单词编辑弹窗 -->
+<div class="modal-layer" id="settingsModal" hidden>
+  <div class="modal-mask" data-set-close="1"></div>
+  <div class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title" id="setTitle">设置</div>
+        <p class="modal-sub" id="syncEnv"></p>
+      </div>
+      <button class="icon-btn" type="button" data-set-close="1" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="set-section">
+        <div class="set-h">☁️ 云端同步（WebDAV）</div>
+        <label class="field"><span>服务器地址</span>
+          <input id="setDavUrl" type="url" placeholder="https://dav.jianguoyun.com/dav/" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="set-row">
+          <label class="field"><span>账号</span>
+            <input id="setDavUser" type="text" placeholder="登录邮箱 / 用户名" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field"><span>密码 / 应用密码</span>
+            <input id="setDavPass" type="password" placeholder="坚果云需用应用密码" autocomplete="off">
+          </label>
+        </div>
+        <div class="set-row">
+          <label class="field"><span>远程文件名</span>
+            <input id="setDavFile" type="text" placeholder="cet6-backup.json" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field"><span>启动时</span>
+            <select id="setDavAuto">
+              <option value="1">检查云端更新</option>
+              <option value="0">不检查</option>
+            </select>
+          </label>
+        </div>
+        <div class="set-actions">
+          <button class="ghost-btn" type="button" id="btnDavTest">测试连接</button>
+          <button class="ghost-btn" type="button" id="btnDavPull">从云端恢复</button>
+          <button class="primary-btn" type="button" id="btnDavPush">上传到云端</button>
+        </div>
+        <div class="set-tip" id="davTip">坚果云：地址填 https://dav.jianguoyun.com/dav/ ，账号用登录邮箱，密码用「应用密码」。密码只保存在本机。</div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-h">🧩 词库更新</div>
+        <label class="field"><span>词库 JSON 地址</span>
+          <input id="setBankUrl" type="url" placeholder="https://cdn.jsdelivr.net/gh/用户名/仓库@main/wordbank.json" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="set-actions">
+          <button class="ghost-btn" type="button" id="btnBankCheck">立即检查更新</button>
+          <span class="set-ver" id="bankVer"></span>
+        </div>
+        <div class="set-tip">把 build 生成的 <b>wordbank.json</b> 传到任意地址（jsDelivr / GitHub Raw / 对象存储）后填在这里；以后改词库只更新这个文件，不用重新打包。新增词条会自动补进度，你删过的词不会被加回来。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-layer" id="wordEditor" hidden>
   <div class="modal-mask" data-close="1"></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="weTitle">
