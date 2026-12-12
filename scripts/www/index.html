@@ -825,6 +825,104 @@ button:disabled{ cursor:default; }
 .card-word-row, .back-word-row{ display:flex; align-items:center; gap:10px; justify-content:center; }
 .card-word-row .mini-audio, .back-word-row .mini-audio{ margin-top:6px; }
 
+/* ---------------- 首页搜索 ---------------- */
+.search-wrap{ position:relative; margin:0 0 14px; }
+.search-box{
+  display:flex; align-items:center; gap:9px; height:46px; padding:0 12px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  box-shadow:var(--shadow-sm); transition:border-color .16s ease, box-shadow .16s ease;
+}
+.search-box:focus-within{ border-color:var(--primary-2); box-shadow:0 0 0 3px var(--primary-soft); }
+.search-icon{ flex:none; font-size:15px; opacity:.75; }
+#searchInput{
+  flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent;
+  font:inherit; font-size:14.5px; color:var(--ink);
+}
+#searchInput::placeholder{ color:var(--ink3); }
+#searchInput::-webkit-search-cancel-button{ display:none; }
+.search-clear{
+  flex:none; width:24px; height:24px; border:0; border-radius:50%;
+  background:var(--bg-2); color:var(--ink2); font-size:11px; line-height:1; cursor:pointer;
+}
+.search-clear:hover{ background:var(--line); }
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:60;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  box-shadow:var(--shadow-lg); padding:6px; max-height:min(58vh, 400px); overflow:auto;
+}
+.sr-item{
+  display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px;
+  border:0; border-radius:10px; background:transparent; text-align:left; cursor:pointer;
+}
+.sr-item:hover, .sr-item.active{ background:var(--primary-soft); }
+.sr-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.sr-word{
+  font-size:14.5px; font-weight:700; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.sr-word mark{ background:transparent; color:var(--primary); font-weight:800; }
+.sr-meaning{
+  font-size:11.5px; color:var(--ink3);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.sr-meaning mark{ background:transparent; color:var(--primary-ink); font-weight:700; }
+.sr-loc{
+  flex:none; max-width:36%; font-size:10.5px; color:var(--ink2);
+  background:var(--bg-2); border-radius:999px; padding:2px 8px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.sr-tag{
+  margin-left:6px; font-size:10px; font-weight:700; color:var(--purple);
+  background:var(--purple-soft); border-radius:999px; padding:1px 6px; vertical-align:1px;
+}
+.sr-empty{ padding:14px 12px; font-size:12.5px; color:var(--ink3); }
+.mini-word-item.flash{ animation:rowFlash 2s ease; }
+@keyframes rowFlash{
+  0%, 100%{ background:transparent; }
+  15%, 55%{ background:var(--primary-soft); }
+}
+@media (max-width:600px){
+  .search-box{ height:44px; }
+  .search-results{ max-height:52vh; }
+  .sr-loc{ max-width:30%; }
+}
+
+/* ---------------- 设置 / 云同步 ---------------- */
+.page-head-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.gear-btn{
+  width:34px; height:34px; border-radius:10px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow-sm); font-size:15px;
+}
+.gear-btn:hover{ background:#f7f9ff; }
+.sync-tip{
+  display:flex; align-items:center; gap:8px; margin-top:9px; padding:9px 11px;
+  border-radius:11px; background:var(--primary-soft); border:1px solid #dcd9fe;
+  font-size:12.5px; color:var(--primary-ink); line-height:1.5;
+}
+.sync-tip[hidden]{ display:none; }
+.sync-tip-text{ flex:1; min-width:0; }
+.sync-tip-btn{
+  flex:none; height:26px; padding:0 10px; border-radius:8px;
+  background:var(--primary); color:#fff; font-size:12px; font-weight:700;
+}
+.sync-tip-close{ width:24px; height:24px; font-size:11px; }
+
+.settings-card{ max-width:560px; }
+.set-section{ padding:2px 0 14px; border-bottom:1px dashed var(--line); margin-bottom:14px; }
+.set-section:last-child{ border-bottom:0; margin-bottom:0; padding-bottom:0; }
+.set-h{ font-size:13px; font-weight:800; color:var(--ink); margin-bottom:8px; letter-spacing:.2px; }
+.set-row{ display:flex; gap:10px; }
+.set-row > .field{ flex:1; min-width:0; }
+.set-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:2px; }
+.set-ver{ margin-left:auto; font-size:11.5px; color:var(--ink3); }
+.set-tip{ margin-top:8px; font-size:11.5px; line-height:1.65; color:var(--ink3); }
+.set-tip b{ color:var(--ink2); }
+.field select{
+  width:100%; height:38px; padding:0 9px; border-radius:10px; border:1px solid var(--line);
+  background:#fbfcff; font-size:13px; outline:none;
+}
+@media (max-width:600px){ .set-row{ flex-direction:column; gap:0; } }
+
 </style>
 </head>
 <body>
@@ -833,9 +931,25 @@ button:disabled{ cursor:default; }
   <!-- ==================== 首页 ==================== -->
   <main class="home-view active" id="homeView">
     <header class="page-header">
-      <div class="page-title">六级词汇<span class="page-title-sub">· 课程配套复盘</span></div>
-      <div class="page-desc">按单元学习 · 三关记忆 · 艾宾浩斯复习</div>
+      <div class="page-head-row">
+        <div>
+          <div class="page-title">六级词汇<span class="page-title-sub">· 课程配套复盘</span></div>
+          <div class="page-desc">按单元学习 · 三关记忆 · 艾宾浩斯复习</div>
+        </div>
+        <button class="icon-btn gear-btn" type="button" data-act="open-settings" title="设置 · 云同步 / 词库更新" aria-label="设置">⚙️</button>
+      </div>
     </header>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索单词 / 中文释义，输入即出候选" aria-label="搜索单词"
+               role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+        <button class="search-clear" id="searchClear" type="button" title="清空" aria-label="清空搜索" hidden>✕</button>
+      </div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="搜索候选" hidden></div>
+    </div>
 
     <section class="quick-actions" aria-label="复习入口">
       <button class="quick-btn today" type="button" onclick="startTodayReview()">
@@ -859,6 +973,12 @@ button:disabled{ cursor:default; }
       <button class="backup-btn" type="button" id="btnRestoreSeed">🧩 恢复内置词库</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </section>
+
+    <div class="sync-tip" id="syncTip" hidden>
+      <span class="sync-tip-text" id="syncTipText"></span>
+      <button class="sync-tip-btn" type="button" id="syncTipRestore">恢复</button>
+      <button class="icon-btn sync-tip-close" type="button" id="syncTipClose" aria-label="忽略">✕</button>
+    </div>
 
     <section class="stats-bar">
       <div class="stats-row">
@@ -929,6 +1049,64 @@ button:disabled{ cursor:default; }
 <div class="toast-layer" id="toastLayer" aria-live="polite"></div>
 
 <!-- 单词编辑弹窗 -->
+<div class="modal-layer" id="settingsModal" hidden>
+  <div class="modal-mask" data-set-close="1"></div>
+  <div class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title" id="setTitle">设置</div>
+        <p class="modal-sub" id="syncEnv"></p>
+      </div>
+      <button class="icon-btn" type="button" data-set-close="1" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="set-section">
+        <div class="set-h">☁️ 云端同步（WebDAV）</div>
+        <label class="field"><span>服务器地址</span>
+          <input id="setDavUrl" type="url" placeholder="https://dav.jianguoyun.com/dav/" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="set-row">
+          <label class="field"><span>账号</span>
+            <input id="setDavUser" type="text" placeholder="登录邮箱 / 用户名" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field"><span>密码 / 应用密码</span>
+            <input id="setDavPass" type="password" placeholder="坚果云需用应用密码" autocomplete="off">
+          </label>
+        </div>
+        <div class="set-row">
+          <label class="field"><span>远程文件名</span>
+            <input id="setDavFile" type="text" placeholder="cet6-backup.json" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field"><span>启动时</span>
+            <select id="setDavAuto">
+              <option value="1">检查云端更新</option>
+              <option value="0">不检查</option>
+            </select>
+          </label>
+        </div>
+        <div class="set-actions">
+          <button class="ghost-btn" type="button" id="btnDavTest">测试连接</button>
+          <button class="ghost-btn" type="button" id="btnDavPull">从云端恢复</button>
+          <button class="primary-btn" type="button" id="btnDavPush">上传到云端</button>
+        </div>
+        <div class="set-tip" id="davTip">坚果云：地址填 https://dav.jianguoyun.com/dav/ ，账号用登录邮箱，密码用「应用密码」。密码只保存在本机。</div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-h">🧩 词库更新</div>
+        <label class="field"><span>词库 JSON 地址</span>
+          <input id="setBankUrl" type="url" placeholder="https://cdn.jsdelivr.net/gh/用户名/仓库@main/wordbank.json" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="set-actions">
+          <button class="ghost-btn" type="button" id="btnBankCheck">立即检查更新</button>
+          <span class="set-ver" id="bankVer"></span>
+        </div>
+        <div class="set-tip">把 build 生成的 <b>wordbank.json</b> 传到任意地址（jsDelivr / GitHub Raw / 对象存储）后填在这里；以后改词库只更新这个文件，不用重新打包。新增词条会自动补进度，你删过的词不会被加回来。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-layer" id="wordEditor" hidden>
   <div class="modal-mask" data-close="1"></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="weTitle">
@@ -1354,16 +1532,36 @@ function dateToStr(d) {
 function getTodayStr() { return dateToStr(new Date()); }
 
 /* 发音：原版用浏览器自带的语音合成（Android WebView / 桌面 Chrome 都支持） */
+function ttsUrl(text) {
+  return 'https://dict.youdao.com/dictvoice?type=2&audio=' + encodeURIComponent(String(text).trim());
+}
+let ttsAudio = null;
+function speakOnline(text) {
+  try {
+    if (!ttsAudio) ttsAudio = new Audio();
+    ttsAudio.pause();
+    ttsAudio.src = ttsUrl(text);
+    const p = ttsAudio.play();
+    if (p && p.catch) p.catch(function () { toast('发音加载失败，检查一下网络', 'err'); });
+  } catch (e) {
+    toast('当前环境不支持发音', 'err');
+  }
+}
 function speak(text) {
   if (!text) return;
-  if (!('speechSynthesis' in window)) { toast('当前环境不支持发音', 'err'); return; }
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text));
-    u.lang = 'en-US';
-    u.rate = 0.92;
-    window.speechSynthesis.speak(u);
-  } catch (e) { /* 某些 WebView 会抛错，忽略即可 */ }
+  const t = String(text).trim();
+  if (!t) return;
+  if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+      return;
+    } catch (e) { /* WebView 里可能没有可用引擎，落到在线发音 */ }
+  }
+  speakOnline(t);
 }
 function getWeekStart() {
   const d = new Date();
@@ -2261,6 +2459,7 @@ function deleteCourseWord(id) {
     });
   });
   if (!removed) return false;
+  markWordDeleted(sid);
   saveCourseData();
   delete progress[sid];
   delete wordEdits[sid];
@@ -2286,6 +2485,8 @@ async function restoreBuiltinWordbank() {
     buttons: [{ label: '取消', value: null }, { label: '补回', value: true, kind: 'primary' }]
   });
   if (!ok) return;
+  // 这是「全部补回」的操作，顺手清空删除墓碑，让之前删掉的词也能回来
+  try { LS.set(DELETED_WORD_KEY, []); } catch (e) { /* ignore */ }
 
   let added = 0;
   seedUnits().forEach((su) => {
@@ -2412,6 +2613,22 @@ function getWordIntervals(word) {
   if (count >= 1 && count <= 2) { list.push(10, 14); }
   else if (count >= 3) { list.push(10, 14, 17, 19); }
   return list;
+}
+
+/** 复习计划的起算日：上次复习过就从那天算，否则从学会那天算 */
+function reviewBaseDate(p) {
+  if (!p) return '';
+  return p.lastReview || p.learnDate || '';
+}
+
+/** 这个词今天是否到期该复习（阶段全部走完就不再到期） */
+function isReviewDue(word) {
+  const p = progress[word.id];
+  if (!p || p.status !== 'known') return false;
+  const intervals = getWordIntervals(word);
+  const stage = p.reviewStage || 0;
+  if (stage >= intervals.length) return false;
+  return getDayDiff(reviewBaseDate(p)) >= intervals[stage];
 }
 
 function needSpelling(word) {
@@ -2728,7 +2945,8 @@ function wordListHtml(words) {
 
 function groupCardHtml(opts) {
   return '<div class="group-card' + (opts.open ? ' open' : '') + '"' +
-      (opts.key ? ' data-gk="' + opts.key + '"' : '') + '>' +
+      (opts.key ? ' data-gk="' + opts.key + '"' : '') +
+      (opts.gid ? ' data-gid="' + opts.gid + '"' : '') + '>' +
       '<div class="group-main" data-act="' + opts.startAct + '"' + (opts.ui !== undefined ? ' data-ui="' + opts.ui + '" data-gi="' + opts.gi + '"' : '') + '>' +
         '<div class="group-name">' + opts.name + '</div>' +
         '<div class="group-meta">' + opts.meta + '</div>' +
@@ -2773,6 +2991,7 @@ function buildCustomBook() {
         meta: done + ' / ' + customWords.length,
         startAct: 'start-custom',
         key: 'custom:0',
+        gid: 'custom_group',
         wordsHtml: wordListHtml(applied)
       }) +
     '</div>';
@@ -2808,6 +3027,7 @@ function buildWriteBook() {
         meta: done + ' / ' + writePhrases.length,
         startAct: 'start-write',
         key: 'write:0',
+        gid: 'write_group',
         open: true,
         wordsHtml: wordListHtml(applied)
       }) +
@@ -2848,6 +3068,7 @@ function buildUnitBlock(unit, ui) {
       ui: ui,
       gi: gi,
       key: unit.id + ':' + gi,
+      gid: group.id,
       wordsHtml: wordListHtml(words)
     });
   }).join('');
@@ -2967,9 +3188,7 @@ function updateHomeStats() {
     if (p.learnDate && p.learnDate >= weekStart) weekCount++;
     if (p.status === 'known') {
       known++;
-      const intervals = getWordIntervals(word);
-      const stage = p.reviewStage || 0;
-      if (stage < intervals.length && getDayDiff(p.learnDate) >= intervals[stage]) reviewCount++;
+      if (isReviewDue(word)) reviewCount++;
     }
   });
 
@@ -3127,13 +3346,7 @@ function startWeekReview() {
 }
 
 function startScheduledReview() {
-  const pool = getAllWords().filter((word) => {
-    const p = progress[word.id];
-    if (!p || p.status !== 'known') return false;
-    const intervals = getWordIntervals(word);
-    const stage = p.reviewStage || 0;
-    return stage < intervals.length && getDayDiff(p.learnDate) >= intervals[stage];
-  });
+  const pool = getAllWords().filter((word) => isReviewDue(word));
   beginStudy(pool, 'review', '今日待复习');
 }
 
@@ -3898,7 +4111,8 @@ function finishAllStages(word) {
   const p = progress[word.id] || (progress[word.id] = defaultProgress());
   p.stage = STAGE_MASTERED;
   p.status = 'known';
-  if (!p.learnDate) p.learnDate = getTodayStr();
+  // 学会（或遗忘后重新学会）的当天记为学习日：当天不安排复习，次日才进“今日待复习”
+  p.learnDate = getTodayStr();
   p.lastReview = getTodayStr();
   sessionDone.add(String(word.id));
   saveProgress();
@@ -4067,6 +4281,9 @@ function handleAction(el, e) {
     case 'start-write':
       startWriteBookStudy();
       return;
+    case 'open-settings':
+      openSettings();
+      return;
     case 'save-custom':
       saveCustomWord();
       return;
@@ -4221,6 +4438,7 @@ async function boot() {
   bindEvents();
   bindKeyboard();
   bindSwipe();
+  initSync();
 
   renderUnits();
   updateHomeStats();
@@ -4235,6 +4453,611 @@ async function boot() {
 }
 
 document.addEventListener('DOMContentLoaded', boot);
+
+
+/* =========================================================
+   首页单词搜索：输入字母 / 中文，候选列表即点即跳
+   ========================================================= */
+const SEARCH_LIMIT = 8;
+let searchRows = [];
+let searchCursor = -1;
+
+function searchBookShort(w) {
+  if (w.unitId === 'custom_book') return '生词本';
+  if (w.unitId === 'write_book') return '写译库';
+  return String(w.unitName || '词库')
+    .replace(/\s*Unit\d+\s*/i, ' ')
+    .replace(/Lesson\s*(\d+)/i, 'L$1')
+    .replace(/\s*·\s*/g, ' · ')
+    .trim();
+}
+
+function searchScore(w, q) {
+  const lw = String(w.word || '').toLowerCase();
+  if (!lw) return -1;
+  if (lw === q) return 0;
+  if (lw.startsWith(q)) return 1;
+  if (lw.includes(q)) return 2;
+  if (/[a-z]/.test(q) && lw.split(/[^a-z']+/).some((t) => t && t.startsWith(q))) return 3;
+  if (String(w.meaning || '').toLowerCase().includes(q)) return 4;
+  if (String(w.writing || '').toLowerCase().includes(q)) return 5;
+  return -1;
+}
+
+function searchQueryWords(query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return [];
+  const hit = [];
+  getAllWords().forEach((w) => {
+    const score = searchScore(w, q);
+    if (score >= 0) hit.push({ w: w, score: score, len: String(w.word || '').length });
+  });
+  hit.sort((a, b) => a.score - b.score || a.len - b.len || String(a.w.word).localeCompare(String(b.w.word)));
+  return hit.slice(0, SEARCH_LIMIT).map((x) => x.w);
+}
+
+/** 转义后把命中的那一段包成 <mark>（只标第一处，够用且不折腾） */
+function searchMarked(raw, q) {
+  const text = String(raw == null ? '' : raw);
+  if (!q) return esc(text);
+  const idx = text.toLowerCase().indexOf(q);
+  if (idx < 0) return esc(text);
+  return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
+}
+
+function hideSearchResults() {
+  const box = $('searchResults');
+  if (box) { box.hidden = true; box.innerHTML = ''; }
+  const input = $('searchInput');
+  if (input) input.setAttribute('aria-expanded', 'false');
+  searchRows = [];
+  searchCursor = -1;
+}
+
+function setSearchActive(next) {
+  if (!searchRows.length) return;
+  searchCursor = (next + searchRows.length) % searchRows.length;
+  const box = $('searchResults');
+  if (!box) return;
+  const items = box.querySelectorAll('.sr-item');
+  items.forEach((el, i) => el.classList.toggle('active', i === searchCursor));
+  const active = items[searchCursor];
+  if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+}
+
+function renderSearchResults() {
+  const input = $('searchInput');
+  const box = $('searchResults');
+  const clear = $('searchClear');
+  if (!input || !box) return;
+  const raw = input.value;
+  const q = raw.trim().toLowerCase();
+  if (clear) clear.hidden = !raw;
+  if (!q) { hideSearchResults(); return; }
+
+  searchRows = searchQueryWords(q);
+  searchCursor = searchRows.length ? 0 : -1;
+  input.setAttribute('aria-expanded', 'true');
+
+  if (!searchRows.length) {
+    box.innerHTML = '<div class="sr-empty">没有匹配的单词，换个拼写或中文试试</div>';
+    box.hidden = false;
+    return;
+  }
+
+  box.innerHTML = searchRows.map((w, i) => {
+    const meaning = String(w.meaning || '').split('\n')[0];
+    return '<button class="sr-item' + (i === 0 ? ' active' : '') + '" type="button" role="option" data-wid="' + esc(w.id) + '">' +
+        '<span class="sr-text">' +
+          '<span class="sr-word">' + searchMarked(w.word, q) +
+            (w.isDerivative ? '<span class="sr-tag">派生</span>' : '') + '</span>' +
+          '<span class="sr-meaning">' + searchMarked(meaning, q) + '</span>' +
+        '</span>' +
+        '<span class="sr-loc">' + esc(searchBookShort(w)) + '</span>' +
+      '</button>';
+  }).join('');
+  box.hidden = false;
+}
+
+function jumpToSearchedWord(wid) {
+  const located = locateWord(wid);
+  if (!located) { toast('没有找到这个单词', 'err'); return; }
+  const meta = located.meta || {};
+  const input = $('searchInput');
+  if (input) input.blur();
+  hideSearchResults();
+
+  const study = $('studyView');
+  if (study && study.classList.contains('active')) backHome();
+  switchModeTab('unit');
+
+  let book = String(meta.unitId || '');
+  if (book === 'custom_book') book = 'custom';
+  else if (book === 'write_book') book = 'write';
+  const block = document.querySelector('.unit-block[data-book="' + book + '"]');
+  if (!block) { toast('没有找到这个词所在的单元', 'err'); return; }
+  block.classList.add('open');
+
+  let gid = meta.groupId || '';
+  if (!gid) gid = book === 'custom' ? 'custom_group' : (book === 'write' ? 'write_group' : '');
+  let card = gid ? block.querySelector('.group-card[data-gid="' + gid + '"]') : null;
+  if (!card) card = block.querySelector('.group-card');
+  if (card) {
+    card.classList.add('open');
+    const toggle = card.querySelector('.dropdown-toggle');
+    if (toggle) toggle.textContent = '收起单词 ▴';
+  }
+
+  const row = card ? card.querySelector('[data-word-id="' + wid + '"]') : null;
+  if (!row) { toast('这个词在当前列表里找不到', 'err'); return; }
+  requestAnimationFrame(() => {
+    if (row.scrollIntoView) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.remove('flash');
+    void row.offsetWidth;
+    row.classList.add('flash');
+    setTimeout(() => row.classList.remove('flash'), 2200);
+  });
+}
+
+function initSearch() {
+  if (window.__searchInited) return;
+  window.__searchInited = true;
+  const input = $('searchInput');
+  const box = $('searchResults');
+  const clear = $('searchClear');
+  if (!input || !box) return;
+
+  input.addEventListener('input', renderSearchResults);
+  input.addEventListener('focus', () => { if (input.value.trim()) renderSearchResults(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setSearchActive(searchCursor + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setSearchActive(searchCursor - 1); }
+    else if (e.key === 'Enter') {
+      if (searchCursor >= 0 && searchRows[searchCursor]) { e.preventDefault(); jumpToSearchedWord(searchRows[searchCursor].id); }
+    } else if (e.key === 'Escape') {
+      if (input.value) { input.value = ''; hideSearchResults(); }
+      input.blur();
+    }
+  });
+
+  if (clear) {
+    clear.addEventListener('click', () => {
+      input.value = '';
+      hideSearchResults();
+      input.focus();
+    });
+  }
+
+  // 用 mousedown 抢在输入框失焦之前处理，避免下拉先消失
+  box.addEventListener('mousedown', (e) => {
+    const item = e.target.closest ? e.target.closest('.sr-item') : null;
+    if (!item) return;
+    e.preventDefault();
+    jumpToSearchedWord(item.dataset.wid);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (e.target.closest && e.target.closest('.search-wrap')) return;
+    hideSearchResults();
+  });
+
+  // “/” 快速聚焦搜索框（正在输入时不抢）
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (isTypingTarget(document.activeElement)) return;
+    const home = $('homeView');
+    if (!home || !home.classList.contains('active')) return;
+    e.preventDefault();
+    input.focus();
+  });
+}
+
+initSearch();
+
+
+/* =========================================================
+   云同步（WebDAV） + 词库热更新
+   ---------------------------------------------------------
+   · 传输层优先用 Tauri 原生 HTTP（不受浏览器跨域限制），
+     没有 Tauri 时退回 fetch（服务端需允许跨域）。
+   · 云端备份沿用「导出备份」的 JSON 结构，恢复时复用导入面板（合并 / 覆盖）。
+   · 词库更新只做「增量补齐」：远端更旧的词不会删掉本机内容，
+     本机删过的词（墓碑表）也不会被远端加回来。
+   ========================================================= */
+
+const SYNC_KEY = 'cet6_sync_v1';
+const DELETED_WORD_KEY = 'cet6_deleted_word_ids_v1';
+
+let syncCfg = null;
+
+function defaultSyncCfg() {
+  return {
+    davUrl: '',
+    davUser: '',
+    davPass: '',
+    davFile: 'cet6-backup.json',
+    davAuto: true,
+    bankUrl: ''
+  };
+}
+
+function loadSyncCfg() {
+  const saved = LS.get(SYNC_KEY, null);
+  syncCfg = Object.assign(defaultSyncCfg(), saved && typeof saved === 'object' ? saved : {});
+  return syncCfg;
+}
+
+function saveSyncCfg() {
+  LS.set(SYNC_KEY, syncCfg || defaultSyncCfg());
+}
+
+/* ---------------- 删除墓碑：热更新时防止「删掉的词又回来」 ---------------- */
+
+function deletedWordIdSet() {
+  const raw = LS.get(DELETED_WORD_KEY, []);
+  const list = Array.isArray(raw) ? raw : [];
+  return new Set(list.map(function (id) { return String(id); }));
+}
+
+function isWordDeleted(id) {
+  if (id === undefined || id === null) return false;
+  return deletedWordIdSet().has(String(id));
+}
+
+function markWordDeleted(id) {
+  if (id === undefined || id === null) return;
+  const set = deletedWordIdSet();
+  set.add(String(id));
+  try { LS.set(DELETED_WORD_KEY, Array.from(set)); } catch (e) { /* 空间不足就放弃 */ }
+}
+
+function unmarkWordDeleted(id) {
+  const set = deletedWordIdSet();
+  set.delete(String(id));
+  try { LS.set(DELETED_WORD_KEY, Array.from(set)); } catch (e) { /* ignore */ }
+}
+
+/* ---------------- 传输层 ---------------- */
+
+function tauriHttpFetch() {
+  try {
+    if (window.__TAURI__ && window.__TAURI__.http && typeof window.__TAURI__.http.fetch === 'function') {
+      return window.__TAURI__.http.fetch.bind(window.__TAURI__.http);
+    }
+  } catch (e) { /* ignore */ }
+  return null;
+}
+
+function b64utf8(str) {
+  try {
+    return btoa(unescape(encodeURIComponent(String(str))));
+  } catch (e) {
+    try { return btoa(String(str)); } catch (e2) { return ''; }
+  }
+}
+
+async function netRequest(method, url, body, headers) {
+  const t = tauriHttpFetch();
+  const opts = { method: method, headers: headers || {} };
+  if (body !== null && body !== undefined) opts.body = body;
+  if (t) {
+    const res = await t(url, opts);
+    let text = '';
+    try { text = await res.text(); } catch (e) { text = ''; }
+    return { status: res.status, text: text };
+  }
+  const res = await fetch(url, opts);
+  return { status: res.status, text: await res.text() };
+}
+
+function netErrorText(e) {
+  const msg = String((e && e.message) || e || '');
+  if (/Failed to fetch|NetworkError|Load failed|network error|ECONN/i.test(msg)) {
+    return '连不上：检查地址和网络；如果是被跨域拦截，需要 Tauri 原生 HTTP 或给服务端加 CORS';
+  }
+  return msg || '请求失败';
+}
+
+/* ---------------- WebDAV ---------------- */
+
+function davBaseUrl() {
+  const u = String(syncCfg && syncCfg.davUrl || '').trim();
+  if (!u) return '';
+  return /\/$/.test(u) ? u : u + '/';
+}
+
+function davTargetUrl() {
+  const file = String((syncCfg && syncCfg.davFile) || 'cet6-backup.json').replace(/^\/+/, '') || 'cet6-backup.json';
+  return davBaseUrl() + encodeURIComponent(file);
+}
+
+function davHeaders(extra) {
+  const h = Object.assign({}, extra || {});
+  if (syncCfg && syncCfg.davUser) {
+    h['Authorization'] = 'Basic ' + b64utf8(syncCfg.davUser + ':' + (syncCfg.davPass || ''));
+  }
+  return h;
+}
+
+async function davTest() {
+  if (!davBaseUrl()) throw new Error('请先填写 WebDAV 地址');
+  const body = '<?xml version="1.0" encoding="utf-8"?>' +
+    '<D:propfind xmlns:D="DAV:"><D:prop><D:resourcetype/></D:prop></D:propfind>';
+  const r = await netRequest('PROPFIND', davBaseUrl(), body, davHeaders({
+    Depth: '0',
+    'Content-Type': 'application/xml; charset=utf-8'
+  }));
+  if (r.status === 401) throw new Error('账号或密码不正确（坚果云请用「应用密码」）');
+  if (r.status === 403) throw new Error('没有权限访问这个目录');
+  if (r.status === 404) throw new Error('目录不存在，检查地址是否以 /dav/ 结尾');
+  if (r.status === 405) throw new Error('服务器不支持 WebDAV 的 PROPFIND');
+  if (r.status >= 400) throw new Error('服务器返回 HTTP ' + r.status);
+  return true;
+}
+
+function setDavBusy(busy) {
+  ['btnDavTest', 'btnDavPull', 'btnDavPush'].forEach(function (id) {
+    const el = $(id);
+    if (el) el.disabled = !!busy;
+  });
+}
+
+async function davUpload() {
+  setDavBusy(true);
+  try {
+    await davTest();
+    await flushNative();
+    const backup = buildBackupObject();
+    backup.syncAt = new Date().toISOString();
+    const text = JSON.stringify(backup);
+    const r = await netRequest('PUT', davTargetUrl(), text, davHeaders({
+      'Content-Type': 'application/json; charset=utf-8'
+    }));
+    if (r.status === 401 || r.status === 403) throw new Error('账号没有写入权限');
+    if (r.status >= 400 && r.status !== 204) throw new Error('上传失败：HTTP ' + r.status);
+    toast('已上传到云端 · ' + fmtDateTime(Date.now()), 'ok', 2600);
+    return true;
+  } catch (e) {
+    toast(netErrorText(e), 'err', 4000);
+    return false;
+  } finally {
+    setDavBusy(false);
+  }
+}
+
+async function davRestore() {
+  closeSettings();
+  setDavBusy(true);
+  try {
+    const r = await netRequest('GET', davTargetUrl(), null, davHeaders({}));
+    if (r.status === 404) throw new Error('云端还没有备份，先点「上传到云端」');
+    if (r.status === 401) throw new Error('账号或密码不正确');
+    if (r.status >= 400) throw new Error('读取失败：HTTP ' + r.status);
+    let parsed = null;
+    try { parsed = JSON.parse(r.text); } catch (e) { throw new Error('云端文件不是有效的 JSON'); }
+    const when = parsed && parsed.exportTime ? String(parsed.exportTime).replace('T', ' ').slice(0, 16) : '未知时间';
+    const counts = (parsed && parsed.counts) || {};
+    const ok = await dialog({
+      title: '从云端恢复',
+      html: '<p class="modal-text">云端备份时间：<b>' + esc(when) + '</b></p>' +
+        '<ul class="modal-list">' +
+          '<li>词条：' + Number(counts.words || 0) + '</li>' +
+          '<li>自定义生词：' + Number(counts.custom || 0) + '</li>' +
+          '<li>写译词库：' + Number(counts.write || 0) + '</li>' +
+        '</ul>' +
+        '<p class="modal-text" style="margin-top:10px">下一步会打开导入面板，可选「合并」（推荐）或「覆盖」。</p>',
+      buttons: [{ label: '取消', value: false }, { label: '继续', value: true, kind: 'primary' }]
+    });
+    if (!ok) return false;
+    const file = new File([r.text], 'cloud-backup.json', { type: 'application/json' });
+    await importBackup({ target: { files: [file], value: '' } });
+    return true;
+  } catch (e) {
+    toast(netErrorText(e), 'err', 4000);
+    return false;
+  } finally {
+    setDavBusy(false);
+  }
+}
+
+function fmtDateTime(ts) {
+  const d = new Date(Number(ts) || Date.now());
+  const p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function showSyncTip(remoteTime) {
+  const tip = $('syncTip');
+  if (!tip) return;
+  const text = $('syncTipText');
+  if (text) text.textContent = '☁️ 云端有更新的进度（' + String(remoteTime).replace('T', ' ').slice(5, 16) + '），点这里取回';
+  tip.hidden = false;
+}
+
+function hideSyncTip() {
+  const tip = $('syncTip');
+  if (tip) tip.hidden = true;
+}
+
+async function davAutoCheck() {
+  if (!syncCfg || !syncCfg.davAuto || !davBaseUrl()) return;
+  try {
+    const r = await netRequest('GET', davTargetUrl(), null, davHeaders({}));
+    if (r.status !== 200) return;
+    const parsed = JSON.parse(r.text);
+    const remote = Date.parse(parsed && parsed.exportTime ? parsed.exportTime : '');
+    if (!remote) return;
+    const meta = LS.get(META_KEY, {}) || {};
+    const stamps = Object.keys(meta.savedAt || {}).map(function (k) { return Number(meta.savedAt[k]) || 0; });
+    const local = stamps.length ? Math.max.apply(null, stamps) : 0;
+    if (remote - local > 60000) showSyncTip(parsed.exportTime);
+  } catch (e) { /* 静默失败，不打扰学习 */ }
+}
+
+/* ---------------- 词库热更新 ---------------- */
+
+async function bankCheck(silent) {
+  const url = String(syncCfg && syncCfg.bankUrl || '').trim();
+  if (!url) {
+    if (!silent) toast('先填词库 JSON 地址', 'err');
+    return false;
+  }
+  try {
+    const sep = url.indexOf('?') >= 0 ? '&' : '?';
+    const r = await netRequest('GET', url + sep + '_t=' + Date.now(), null, { 'Cache-Control': 'no-cache' });
+    if (r.status === 404) throw new Error('地址 404，检查文件名和路径');
+    if (r.status >= 400) throw new Error('拉取失败：HTTP ' + r.status);
+    let data = null;
+    try { data = JSON.parse(r.text); } catch (e) { throw new Error('不是有效的 JSON'); }
+    return applyWordbank(data, silent);
+  } catch (e) {
+    if (!silent) toast(netErrorText(e), 'err', 4000);
+    return false;
+  }
+}
+
+function applyWordbank(data, silent) {
+  if (!data || !Array.isArray(data.units) || !data.units.length) {
+    if (!silent) toast('词库格式不对（缺少 units）', 'err');
+    return false;
+  }
+  const meta = LS.get(META_KEY, {}) || {};
+  const curVer = Number(meta.contentVersion) || 1;
+  const ver = Number(data.version) || 0;
+  if (ver && ver <= curVer) {
+    if (!silent) toast('词库已是最新（v' + curVer + '）', 'ok', 2200);
+    return false;
+  }
+
+  const tombs = deletedWordIdSet();
+  const units = data.units
+    .filter(function (u) { return u && Array.isArray(u.groups) && u.groups.length; })
+    .map(function (u) {
+      return Object.assign({}, u, {
+        groups: u.groups.filter(function (g) { return g && Array.isArray(g.words); }).map(function (g) {
+          return Object.assign({}, g, {
+            words: g.words.filter(function (w) { return w && w.word && !tombs.has(String(w.id)); })
+          });
+        })
+      });
+    });
+  if (!units.length) {
+    if (!silent) toast('词库里没有有效单元', 'err');
+    return false;
+  }
+
+  UNITS = units;
+  saveCourseData();
+
+  if (Array.isArray(data.customWords)) {
+    const add = data.customWords.filter(function (w) { return w && w.word && !tombs.has(String(w.id)); });
+    customWords = mergeListData(customWords, add, 'id');
+    saveCustomData();
+  }
+  if (Array.isArray(data.writePhrases)) {
+    const add = data.writePhrases.filter(function (w) { return w && w.word && !tombs.has(String(w.id)); });
+    writePhrases = mergeListData(writePhrases, add, 'id');
+    persistKey(WRITE_PHRASE_KEY, writePhrases, 'write_phrases_backup.json');
+    if (Native.ok) Native.write('write_phrases_backup.json', writePhrases);
+  }
+
+  const nextMeta = LS.get(META_KEY, {}) || {};
+  nextMeta.contentVersion = ver || curVer;
+  nextMeta.savedAt = Date.now();
+  LS.set(META_KEY, nextMeta);
+
+  invalidateWordIndex();
+  ensureProgressForWords();
+  renderUnits();
+  updateHomeStats();
+  const el = $('bankVer');
+  if (el) el.textContent = '当前 v' + (ver || curVer);
+  toast('词库已更新到 v' + (ver || curVer) + '，共 ' + getAllWords().length + ' 条', 'ok', 3000);
+  return true;
+}
+
+async function bankAutoCheck() {
+  if (!syncCfg || !syncCfg.bankUrl) return;
+  try { await bankCheck(true); } catch (e) { /* ignore */ }
+}
+
+/* ---------------- 设置面板 ---------------- */
+
+function openSettings() {
+  loadSyncCfg();
+  const set = function (id, value) { const el = $(id); if (el) el.value = value; };
+  set('setDavUrl', syncCfg.davUrl);
+  set('setDavUser', syncCfg.davUser);
+  set('setDavPass', syncCfg.davPass);
+  set('setDavFile', syncCfg.davFile);
+  set('setBankUrl', syncCfg.bankUrl);
+  const auto = $('setDavAuto');
+  if (auto) auto.value = syncCfg.davAuto ? '1' : '0';
+  const ver = Number((LS.get(META_KEY, {}) || {}).contentVersion) || 1;
+  const verEl = $('bankVer');
+  if (verEl) verEl.textContent = '当前 v' + ver;
+  const env = $('syncEnv');
+  if (env) {
+    env.textContent = tauriHttpFetch()
+      ? '传输：Tauri 原生 HTTP（不受跨域限制）'
+      : '传输：浏览器 fetch（服务端需允许跨域）';
+  }
+  const modal = $('settingsModal');
+  if (modal) modal.hidden = false;
+}
+
+function closeSettings() {
+  const modal = $('settingsModal');
+  if (modal) modal.hidden = true;
+}
+
+function initSync() {
+  loadSyncCfg();
+
+  const bindInput = function (id, key, numeric) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      syncCfg[key] = numeric ? Number(el.value) : el.value.trim();
+      saveSyncCfg();
+    });
+  };
+  bindInput('setDavUrl', 'davUrl');
+  bindInput('setDavUser', 'davUser');
+  bindInput('setDavPass', 'davPass');
+  bindInput('setDavFile', 'davFile');
+  bindInput('setBankUrl', 'bankUrl');
+
+  const auto = $('setDavAuto');
+  if (auto) {
+    auto.addEventListener('change', function () {
+      syncCfg.davAuto = auto.value === '1';
+      saveSyncCfg();
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-set-close]')) { closeSettings(); return; }
+    if (e.target.closest('#btnDavTest')) {
+      setDavBusy(true);
+      davTest()
+        .then(function () { toast('连接成功', 'ok', 2200); })
+        .catch(function (err) { toast(netErrorText(err), 'err', 4200); })
+        .then(function () { setDavBusy(false); });
+      return;
+    }
+    if (e.target.closest('#btnDavPush')) { davUpload(); return; }
+    if (e.target.closest('#btnDavPull')) { davRestore(); return; }
+    if (e.target.closest('#btnBankCheck')) { bankCheck(false); return; }
+    if (e.target.closest('#syncTipRestore')) { davRestore(); return; }
+    if (e.target.closest('#syncTipClose')) { hideSyncTip(); return; }
+  });
+
+  setTimeout(function () {
+    davAutoCheck();
+    bankAutoCheck();
+  }, 2600);
+}
 
 </script>
 </body>
