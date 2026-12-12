@@ -51,6 +51,9 @@ function handleAction(el, e) {
     case 'start-write':
       startWriteBookStudy();
       return;
+    case 'open-settings':
+      openSettings();
+      return;
     case 'save-custom':
       saveCustomWord();
       return;
@@ -205,6 +208,7 @@ async function boot() {
   bindEvents();
   bindKeyboard();
   bindSwipe();
+  initSync();
 
   renderUnits();
   updateHomeStats();
