@@ -711,7 +711,8 @@ function finishAllStages(word) {
   const p = progress[word.id] || (progress[word.id] = defaultProgress());
   p.stage = STAGE_MASTERED;
   p.status = 'known';
-  if (!p.learnDate) p.learnDate = getTodayStr();
+  // 学会（或遗忘后重新学会）的当天记为学习日：当天不安排复习，次日才进“今日待复习”
+  p.learnDate = getTodayStr();
   p.lastReview = getTodayStr();
   sessionDone.add(String(word.id));
   saveProgress();
