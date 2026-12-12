@@ -36,7 +36,8 @@ function wordListHtml(words) {
 
 function groupCardHtml(opts) {
   return '<div class="group-card' + (opts.open ? ' open' : '') + '"' +
-      (opts.key ? ' data-gk="' + opts.key + '"' : '') + '>' +
+      (opts.key ? ' data-gk="' + opts.key + '"' : '') +
+      (opts.gid ? ' data-gid="' + opts.gid + '"' : '') + '>' +
       '<div class="group-main" data-act="' + opts.startAct + '"' + (opts.ui !== undefined ? ' data-ui="' + opts.ui + '" data-gi="' + opts.gi + '"' : '') + '>' +
         '<div class="group-name">' + opts.name + '</div>' +
         '<div class="group-meta">' + opts.meta + '</div>' +
@@ -81,6 +82,7 @@ function buildCustomBook() {
         meta: done + ' / ' + customWords.length,
         startAct: 'start-custom',
         key: 'custom:0',
+        gid: 'custom_group',
         wordsHtml: wordListHtml(applied)
       }) +
     '</div>';
@@ -116,6 +118,7 @@ function buildWriteBook() {
         meta: done + ' / ' + writePhrases.length,
         startAct: 'start-write',
         key: 'write:0',
+        gid: 'write_group',
         open: true,
         wordsHtml: wordListHtml(applied)
       }) +
@@ -156,6 +159,7 @@ function buildUnitBlock(unit, ui) {
       ui: ui,
       gi: gi,
       key: unit.id + ':' + gi,
+      gid: group.id,
       wordsHtml: wordListHtml(words)
     });
   }).join('');
@@ -275,9 +279,7 @@ function updateHomeStats() {
     if (p.learnDate && p.learnDate >= weekStart) weekCount++;
     if (p.status === 'known') {
       known++;
-      const intervals = getWordIntervals(word);
-      const stage = p.reviewStage || 0;
-      if (stage < intervals.length && getDayDiff(p.learnDate) >= intervals[stage]) reviewCount++;
+      if (isReviewDue(word)) reviewCount++;
     }
   });
 
@@ -435,13 +437,7 @@ function startWeekReview() {
 }
 
 function startScheduledReview() {
-  const pool = getAllWords().filter((word) => {
-    const p = progress[word.id];
-    if (!p || p.status !== 'known') return false;
-    const intervals = getWordIntervals(word);
-    const stage = p.reviewStage || 0;
-    return stage < intervals.length && getDayDiff(p.learnDate) >= intervals[stage];
-  });
+  const pool = getAllWords().filter((word) => isReviewDue(word));
   beginStudy(pool, 'review', '今日待复习');
 }
 
