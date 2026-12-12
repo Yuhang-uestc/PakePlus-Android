@@ -81,16 +81,36 @@ function dateToStr(d) {
 function getTodayStr() { return dateToStr(new Date()); }
 
 /* 发音：原版用浏览器自带的语音合成（Android WebView / 桌面 Chrome 都支持） */
+function ttsUrl(text) {
+  return 'https://dict.youdao.com/dictvoice?type=2&audio=' + encodeURIComponent(String(text).trim());
+}
+let ttsAudio = null;
+function speakOnline(text) {
+  try {
+    if (!ttsAudio) ttsAudio = new Audio();
+    ttsAudio.pause();
+    ttsAudio.src = ttsUrl(text);
+    const p = ttsAudio.play();
+    if (p && p.catch) p.catch(function () { toast('发音加载失败，检查一下网络', 'err'); });
+  } catch (e) {
+    toast('当前环境不支持发音', 'err');
+  }
+}
 function speak(text) {
   if (!text) return;
-  if (!('speechSynthesis' in window)) { toast('当前环境不支持发音', 'err'); return; }
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text));
-    u.lang = 'en-US';
-    u.rate = 0.92;
-    window.speechSynthesis.speak(u);
-  } catch (e) { /* 某些 WebView 会抛错，忽略即可 */ }
+  const t = String(text).trim();
+  if (!t) return;
+  if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+      return;
+    } catch (e) { /* WebView 里可能没有可用引擎，落到在线发音 */ }
+  }
+  speakOnline(t);
 }
 function getWeekStart() {
   const d = new Date();
